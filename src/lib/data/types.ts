@@ -201,11 +201,15 @@ export interface RepairReportCreateInput {
   photoNames?: string[];
 }
 
+export type AssistantMessageStrategy = "rag" | "kg" | "kg_miss" | "kg_error";
+
 export interface AssistantMessage {
   id: Id;
   role: AssistantRole;
   text: string;
-  source: "typed" | "speech" | "sample-response" | "system";
+  source: "typed" | "speech" | "sample-response" | "jarvis" | "system";
+  /** Strategy reported by the Jarvis done event — only present on jarvis messages */
+  strategy?: AssistantMessageStrategy;
   createdAt: IsoDateString;
   spoken: boolean;
 }
@@ -214,6 +218,7 @@ export interface AssistantMessageCreateInput {
   role: AssistantRole;
   text: string;
   source: AssistantMessage["source"];
+  strategy?: AssistantMessageStrategy;
   spoken?: boolean;
 }
 

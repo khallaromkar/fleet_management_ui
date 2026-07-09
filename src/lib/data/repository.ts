@@ -227,6 +227,7 @@ export const assistantMessagesRepository = createCollectionRepository<AssistantM
   role: input.role,
   text: input.text,
   source: input.source,
+  strategy: input.strategy,
   createdAt: new Date().toISOString(),
   spoken: input.spoken ?? false,
 }));
@@ -242,6 +243,11 @@ export async function loadDemoState(): RepositoryResult<LetzRydDemoState> {
 export function resetDemoState(): LetzRydDemoState {
   lastRecoveryReason = null;
   return saveState(createSeedState());
+}
+
+/** Wipes only the assistant messages from state, leaving everything else intact. */
+export function clearAssistantMessages(): void {
+  updateState((state) => ({ ...state, assistantMessages: [] }));
 }
 
 export function subscribeToDemoState(listener: RepositoryListener): () => void {

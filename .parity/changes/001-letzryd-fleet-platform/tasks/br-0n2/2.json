@@ -1,0 +1,9 @@
+{
+  "id": "2",
+  "subject": "Build owner driver list and onboarding",
+  "description": "Create /owner/drivers as an interactive client-backed service page with onboarding form, persistent list, score cards, and leaderboard.",
+  "activeForm": "Building driver list and onboarding",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

@@ -1,0 +1,9 @@
+{
+  "id": "1",
+  "subject": "Add trip planning data helpers",
+  "description": "Extend the demo data layer with owner trip analytics, route planning calculations, and route playback view-model helpers needed by /owner/trips.",
+  "activeForm": "Adding trip planning data helpers",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

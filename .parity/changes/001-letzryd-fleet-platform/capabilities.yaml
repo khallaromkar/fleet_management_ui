@@ -1,0 +1,23 @@
+# Capability declarations for change '001-letzryd-fleet-platform'
+# Authored by /spec (Group 0.2 — CAP-5). Each binding is a capability
+# the spec identified as needed; declared at lifecycle_tier=Declared.
+# Promoted to Provisioned by the first successful invoke_capability
+# call against it (Group 0.4).
+
+bindings:
+- provider: s3-storage
+  name: media_uploads
+  notes: Driver profile photos, receipt photos, and in-route repair photos require a later media storage binding when dummy placeholders are replaced.
+  derived_from_req_ids:
+  - REQ-drivers-001
+  - REQ-driver-field-001
+- provider: rds-postgres
+  name: operational_records
+  notes: Persistent fleet, driver, vehicle, trip, workshop, expense, alert, insurance, and submitted field records require a later durable records binding when dummy records are replaced.
+  derived_from_req_ids:
+  - REQ-drivers-001
+  - REQ-driver-field-001
+  - REQ-trips-001
+  - REQ-fleet-001
+  - REQ-workshop-001
+  - REQ-owner-operations-001

@@ -1,0 +1,15 @@
+{
+  "id": "3",
+  "subject": "Audit debug-style UI callouts",
+  "description": "Find visible implementation-facing panels/copy such as access boundary, ADR, repository, debug, and owner-only scope notes while preserving real product alerts and validation feedback.",
+  "activeForm": "Auditing debug-style UI callouts",
+  "status": "completed",
+  "blocks": [
+    "4",
+    "1"
+  ],
+  "blockedBy": [],
+  "metadata": {
+    "story": "br-htv"
+  }
+}

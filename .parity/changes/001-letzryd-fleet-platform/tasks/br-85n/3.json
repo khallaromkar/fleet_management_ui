@@ -1,0 +1,10 @@
+{
+  "id": "3",
+  "subject": "Build driver assistant UI route",
+  "description": "Create /driver/assistant with a driver-scoped chat interface using repository-seeded messages, typed questions, suggestions, and assigned-vehicle context.",
+  "activeForm": "Building driver assistant UI",
+  "owner": "Vihan",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

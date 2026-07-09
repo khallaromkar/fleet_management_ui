@@ -1,0 +1,9 @@
+{
+  "id": "2",
+  "subject": "Build owner trips page",
+  "description": "Build the /owner/trips Next.js page with planning form, dead-kilometer output, SVG/CSS playback map panel, analytics cards, and revenue chart.",
+  "activeForm": "Building owner trips page",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

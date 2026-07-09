@@ -1,0 +1,9 @@
+{
+  "id": "3",
+  "subject": "Define LetzRyd domain data types and seed records",
+  "description": "Create lib/data/types.ts and seed.ts with typed entities for major service areas and compact dummy records covering owner and driver workflows.",
+  "activeForm": "Defining domain data types and seed records",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/driver/layout,_N_T_/driver/vehicle/layout,_N_T_/driver/vehicle/page,_N_T_/driver/vehicle"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/driver/vehicle/__PAGE__",
+    "/driver/vehicle",
+    "/driver",
+    "/_index",
+    "/_head"
+  ]
+}

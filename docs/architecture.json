@@ -1,0 +1,18 @@
+{
+  "kind": "architecture",
+  "path": "docs/architecture.md",
+  "covered_req_ids": [
+    "REQ-access-001",
+    "REQ-driver-assistant-001",
+    "REQ-driver-field-001",
+    "REQ-drivers-001",
+    "REQ-experience-001",
+    "REQ-fleet-001",
+    "REQ-owner-operations-001",
+    "REQ-trips-001",
+    "REQ-vehicles-001",
+    "REQ-workshop-001"
+  ],
+  "warnings": [],
+  "size_bytes": 66112
+}

@@ -1,0 +1,188 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/owner/drivers/[id]",
+      "regex": "^/owner/drivers/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/owner/drivers/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/owner/vehicles/[id]",
+      "regex": "^/owner/vehicles/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/owner/vehicles/(?<nxtPid>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/driver",
+      "regex": "^/driver(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/driver(?:/)?$"
+    },
+    {
+      "page": "/driver/assistant",
+      "regex": "^/driver/assistant(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/driver/assistant(?:/)?$"
+    },
+    {
+      "page": "/driver/expenses",
+      "regex": "^/driver/expenses(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/driver/expenses(?:/)?$"
+    },
+    {
+      "page": "/driver/repairs",
+      "regex": "^/driver/repairs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/driver/repairs(?:/)?$"
+    },
+    {
+      "page": "/driver/trips",
+      "regex": "^/driver/trips(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/driver/trips(?:/)?$"
+    },
+    {
+      "page": "/driver/vehicle",
+      "regex": "^/driver/vehicle(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/driver/vehicle(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/owner",
+      "regex": "^/owner(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/owner(?:/)?$"
+    },
+    {
+      "page": "/owner/access-control",
+      "regex": "^/owner/access\\-control(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/owner/access\\-control(?:/)?$"
+    },
+    {
+      "page": "/owner/alerts",
+      "regex": "^/owner/alerts(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/owner/alerts(?:/)?$"
+    },
+    {
+      "page": "/owner/drivers",
+      "regex": "^/owner/drivers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/owner/drivers(?:/)?$"
+    },
+    {
+      "page": "/owner/fleet",
+      "regex": "^/owner/fleet(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/owner/fleet(?:/)?$"
+    },
+    {
+      "page": "/owner/insurance",
+      "regex": "^/owner/insurance(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/owner/insurance(?:/)?$"
+    },
+    {
+      "page": "/owner/profitability",
+      "regex": "^/owner/profitability(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/owner/profitability(?:/)?$"
+    },
+    {
+      "page": "/owner/trips",
+      "regex": "^/owner/trips(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/owner/trips(?:/)?$"
+    },
+    {
+      "page": "/owner/vehicles",
+      "regex": "^/owner/vehicles(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/owner/vehicles(?:/)?$"
+    },
+    {
+      "page": "/owner/workshop",
+      "regex": "^/owner/workshop(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/owner/workshop(?:/)?$"
+    },
+    {
+      "page": "/parity-health",
+      "regex": "^/parity\\-health(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/parity\\-health(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

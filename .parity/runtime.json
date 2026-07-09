@@ -1,0 +1,32 @@
+{
+  "stack": "nextjs-tailwind",
+  "runtime_json_version": 1,
+  "image": "975049919471.dkr.ecr.ap-south-1.amazonaws.com/parity-devserver-node:2026-07-03-72379e0",
+  "package_manager": "npm",
+  "scaffold_command": [
+    "npx",
+    "--yes",
+    "create-next-app@latest",
+    ".",
+    "--typescript",
+    "--tailwind",
+    "--eslint",
+    "--app",
+    "--src-dir",
+    "--import-alias",
+    "@/*",
+    "--no-git",
+    "--use-npm"
+  ],
+  "install_command": [
+    "npm",
+    "install"
+  ],
+  "dev_server_command": [
+    "npm",
+    "run",
+    "dev"
+  ],
+  "dev_server_port": 3000,
+  "port_version": 1
+}

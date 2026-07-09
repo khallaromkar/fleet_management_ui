@@ -1,0 +1,9 @@
+{
+  "id": "2",
+  "subject": "Integrate primitives into existing dashboards",
+  "description": "Use the shared stat cards, section headers/grids, badges, empty states, and feedback primitives in owner/driver pages or existing layout components so they are wired for later stories.",
+  "activeForm": "Integrating primitives into dashboards",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

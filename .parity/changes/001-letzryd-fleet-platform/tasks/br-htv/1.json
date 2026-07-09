@@ -1,0 +1,16 @@
+{
+  "id": "1",
+  "subject": "Verify debug callout cleanup",
+  "description": "Run targeted checks plus the full build/test verification, self-check changed routes, then record and close story br-htv.",
+  "activeForm": "Verifying debug callout cleanup",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "2",
+    "3",
+    "4"
+  ],
+  "metadata": {
+    "story": "br-htv"
+  }
+}

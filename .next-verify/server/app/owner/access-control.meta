@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/owner/layout,_N_T_/owner/access-control/layout,_N_T_/owner/access-control/page,_N_T_/owner/access-control"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/owner/access-control/__PAGE__",
+    "/owner/access-control",
+    "/owner",
+    "/_index",
+    "/_head"
+  ]
+}

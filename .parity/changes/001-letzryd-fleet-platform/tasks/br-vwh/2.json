@@ -1,0 +1,9 @@
+{
+  "id": "2",
+  "subject": "Build fleet visual UI components",
+  "description": "Created client fleet UI with SVG live map, status lanes, health/utilization boards, and deterministic swap assistant. Targeted component lint passed.",
+  "activeForm": "Building fleet visual UI components",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

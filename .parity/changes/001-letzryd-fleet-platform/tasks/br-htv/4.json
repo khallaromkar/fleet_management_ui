@@ -1,0 +1,16 @@
+{
+  "id": "4",
+  "subject": "Remove owner-facing implementation callouts",
+  "description": "Remove or productize visible implementation/repository/ADR/owner-only notes from owner pages and shared owner components while preserving operational alerts and useful product copy.",
+  "activeForm": "Removing owner-facing implementation callouts",
+  "status": "completed",
+  "blocks": [
+    "1"
+  ],
+  "blockedBy": [
+    "3"
+  ],
+  "metadata": {
+    "story": "br-htv"
+  }
+}

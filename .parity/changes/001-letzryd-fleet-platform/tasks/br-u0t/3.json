@@ -1,0 +1,15 @@
+{
+  "id": "3",
+  "subject": "Verify driver field workspace routes",
+  "description": "Run targeted checks plus full lint/build, self-check /driver/expenses and /driver/trips, then close the story if the gate passes.",
+  "activeForm": "Verifying driver routes",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "1",
+    "2"
+  ],
+  "metadata": {
+    "story": "br-u0t"
+  }
+}

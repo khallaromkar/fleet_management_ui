@@ -1,0 +1,9 @@
+{
+  "id": "2",
+  "subject": "Build owner workshop page",
+  "description": "Create the /owner/workshop route and compose compact sections/tabs covering schedule, repairs, campaigns, calendar, costs, and performance.",
+  "activeForm": "Building owner workshop page",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

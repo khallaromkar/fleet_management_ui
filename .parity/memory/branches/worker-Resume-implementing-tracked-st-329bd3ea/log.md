@@ -1,0 +1,5 @@
+# Log: worker-Resume-implementing-tracked-st-329bd3ea
+
+Hypothesis: worker sub-agent: Resume implementing tracked story br-htv: "Remove debug-style access and repository callouts from LetzRyd UI" for change remove-debug-alert-callouts. Reuse the existing story/task state; do not recreate tasks. Remove visible debug-style explanatory callout panels from LetzRyd pages, especially access-boundary panels and repository/ADR implementation notes. Preserve real product content, product alerts, status badges, validation messages, confirmations, and the owner /owner/alerts operational alerts feature. Verify representative owner and driver routes no longer contain debug titles/copy such as "Driver repair access boundary", "Own-trip access boundary", typed repository method notes, ADR notes, or implementation-boundary text. Run lint/build and story verification if available, then close the story only if all checks pass.
+
+[2026-07-08 14:42:49 UTC] FAILED: Session cancelled by user: Sub-agent failed — branch preserved for debugging

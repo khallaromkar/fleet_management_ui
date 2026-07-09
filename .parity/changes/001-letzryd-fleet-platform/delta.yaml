@@ -1,0 +1,279 @@
+change: 001-letzryd-fleet-platform
+created: 2026-07-08
+description: Add requirement REQ-trips-001
+base_version: 1
+deltas:
+- domain: trips
+  operations:
+  - type: added
+    requirement:
+      id: REQ-trips-001
+      title: Trip Planning, Dead-Kilometer Calculation, Playback, and Analytics
+      status: active
+      keywords:
+      - MUST
+      description: Fleet owners must be able to create, review, replay, and analyze trips because route efficiency and completed trip quality affect utilization, revenue, and driver accountability. Drivers must be able to log their own basic trips without gaining access to fleet-wide analytics so the platform supports field reporting while preserving role boundaries.
+      scenarios:
+      - name: Owner creates trip and sees calculated details
+        given: An owner is planning a trip with a starting point and ending point
+        when: the owner submits the route planning form
+        then: A trip record is created with the entered start, entered end, calculated dead kilometers, total time estimate, and planned status visible in the trip list
+      - name: Owner replays and analyzes completed trip
+        given: A completed trip has recorded route points and timing data
+        when: the owner opens playback and analytics for the completed trip
+        then: The playback view animates the path in order, and the analytics view shows average duration, average distance, completion rate, and revenue chart values for the selected trip set
+      - name: Driver logs own basic trip only
+        given: A driver is in the driver trip section
+        when: the driver submits a trip with starting and ending locations
+        then: The driver sees the newly logged trip with start, end, calculated dead kilometers, and basic status, and does not see fleet-wide average revenue, city comparison, or all-driver analytics
+      refs: []
+      added_by: 001-letzryd-fleet-platform
+- domain: drivers
+  operations:
+  - type: added
+    requirement:
+      id: REQ-drivers-001
+      title: Driver Onboarding, Profiles, Scoring, and Ranking
+      status: active
+      keywords:
+      - MUST
+      description: Fleet owners must be able to onboard, review, compare, and evaluate drivers because driver quality directly affects revenue, vehicle condition, incident risk, and customer outcomes. Driver information entered during a session must remain available after the user refreshes or reopens the application so demonstrations and operational reviews do not lose newly added records.
+      scenarios:
+      - name: Owner adds persistent driver record
+        given: An owner is on the driver onboarding form with required driver profile details available
+        when: the owner submits a complete new driver profile
+        then: The new driver appears in the driver list with the submitted name, contact number, license number, assigned vehicle, joining date, and photo indicator, and the same driver remains visible after the application is refreshed
+      - name: Owner reviews score and leaderboard
+        given: At least three drivers have trip, incident, attendance, and revenue activity
+        when: the owner opens the driver leaderboard and then a driver profile
+        then: Each driver profile shows a score from 0 to 100, a behavior summary, trip and incident history, and the leaderboard orders drivers from highest score to lowest score with their rank numbers visible
+      refs: []
+      added_by: 001-letzryd-fleet-platform
+  - type: modified
+    target_id: REQ-drivers-001
+    changes:
+      refs:
+      - REQ-access-001
+      - REQ-vehicles-001
+      - REQ-trips-001
+- domain: driver-field
+  operations:
+  - type: added
+    requirement:
+      id: REQ-driver-field-001
+      title: Driver Field Expenses, Reimbursements, and In-Route Repair Reports
+      status: active
+      keywords:
+      - MUST
+      description: Drivers must be able to submit field expenses, reimbursement status, and in-route repair reports because many operational costs and issues occur away from the office. Submitted records must remain visible after refresh or reopening so a driver can confirm that evidence and details were captured before leaving the situation.
+      scenarios:
+      - name: Driver submits persistent expense
+        given: A driver has an expense amount, category, and receipt photo available
+        when: the driver submits the expense form
+        then: The submitted expense appears in the driver's expense list with amount, selected category, receipt indicator, and pending approval status, and the same item remains visible after the application is refreshed
+      - name: Driver tracks reimbursement status
+        given: A driver has previously submitted expenses with pending, approved, rejected, and reimbursed states
+        when: the driver opens reimbursement tracking
+        then: The reimbursement view separates reimbursed expenses from pending reimbursement items and shows the approval state for each submitted expense
+      - name: Driver reports in-route repair issue
+        given: A driver is on the road and notices a vehicle issue
+        when: the driver submits an issue report with one or more photos
+        then: A repair report appears with the submitted description, photo indicators, associated vehicle, submitted time, and open status in the driver's repair report list
+      refs: []
+      added_by: 001-letzryd-fleet-platform
+  - type: modified
+    target_id: REQ-driver-field-001
+    changes:
+      refs:
+      - REQ-access-001
+      - REQ-trips-001
+      - REQ-vehicles-001
+- domain: driver-assistant
+  operations:
+  - type: added
+    requirement:
+      id: REQ-driver-assistant-001
+      title: Driver Vehicle Assistant with Typed and Voice Interaction
+      status: active
+      keywords:
+      - SHOULD
+      - MAY
+      description: Drivers should be able to ask vehicle questions by typing or speaking because hands-busy or stressful roadside situations can make text entry difficult. The assistant may use prepared sample responses for now, but the conversation shape must preserve the question, response, spoken input text, and read-aloud outcome so a real response source can replace the sample behavior later.
+      scenarios:
+      - name: Driver receives typed assistant response
+        given: A driver is on the assistant page with sample vehicle questions available
+        when: the driver submits a typed question about a warning light or vehicle noise
+        then: The chat shows the driver's typed question, displays a matching sample response, and keeps both messages visible in the conversation history
+      - name: Driver completes voice-assisted conversation
+        given: A driver prefers voice interaction and grants speech access if prompted
+        when: the driver speaks a vehicle problem and starts the assistant response
+        then: The interface shows the recognized speech as editable text, submits it as the driver question, displays a sample response, and provides a visible indication that the response is being read aloud
+      refs: []
+      added_by: 001-letzryd-fleet-platform
+  - type: modified
+    target_id: REQ-driver-assistant-001
+    changes:
+      refs:
+      - REQ-access-001
+      - REQ-vehicles-001
+      - REQ-driver-field-001
+- domain: workshop
+  operations:
+  - type: added
+    requirement:
+      id: REQ-workshop-001
+      title: Workshop Maintenance, Repairs, Calendar, Costs, and Performance
+      status: active
+      keywords:
+      - MUST
+      description: Fleet owners must be able to manage maintenance, repair progress, workshop quality, bulletins, campaigns, and renewal events because vehicle downtime and missed compliance dates reduce fleet availability. The workshop area must combine schedule, current repair state, cost, and performance views so owners can compare workshops and anticipate upcoming service needs.
+      scenarios:
+      - name: Owner reviews workshop operations
+        given: Vehicles have upcoming services, past services, repairs, bulletins, campaigns, and compliance dates
+        when: the owner opens the workshop workspace
+        then: The workshop section shows upcoming and past maintenance, ongoing and completed repairs, current repair status for workshop vehicles, service bulletins, service campaigns, and a date-ordered maintenance calendar containing service, insurance, pollution certificate, and brake service events
+      - name: Owner compares maintenance cost and performance
+        given: Repair and service records exist across multiple vehicles, workshops, and brands
+        when: the owner opens maintenance cost and workshop performance views
+        then: The cost page breaks totals down by vehicle, workshop, and brand, and the workshop performance page shows average repair time, average cost, repeat repair rate, and on-time delivery rate for each workshop
+      refs: []
+      added_by: 001-letzryd-fleet-platform
+- domain: experience
+  operations:
+  - type: added
+    requirement:
+      id: REQ-experience-001
+      title: Premium Role-Aware Interface and Interaction System
+      status: active
+      keywords:
+      - SHOULD
+      description: LetzRyd should present a premium, coherent, and responsive product experience because owners and drivers need to trust operational decisions shown in the interface. The visual system must make service areas easy to distinguish, provide clear confirmation after actions, and use engaging map movement without hiding important operational details.
+      scenarios:
+      - name: User recognizes service categories quickly
+        given: An owner or driver is navigating between service areas
+        when: the user moves across the main workspace
+        then: Driver, vehicle, trip, fleet, and workshop areas each show distinct iconography, consistent section color coding, card-based summaries, clear headings, and navigation appropriate to the current role
+      - name: User receives confirmation feedback
+        given: A user submits a form such as driver onboarding, expense logging, trip logging, or repair reporting
+        when: the form submission is accepted
+        then: The interface shows a confirmation message naming the submitted record type and the new or updated record appears in the relevant list without requiring a manual page reload
+      - name: Owner sees engaging vehicle motion
+        given: The owner is watching the live fleet map
+        when: the live tracking view is active
+        then: Vehicle icons move smoothly along their displayed routes, remain selectable during movement, and continue to show driver, vehicle number, speed, and destination details when selected
+      refs: []
+      added_by: 001-letzryd-fleet-platform
+  - type: modified
+    target_id: REQ-experience-001
+    changes:
+      refs:
+      - REQ-access-001
+      - REQ-fleet-001
+      - REQ-drivers-001
+      - REQ-vehicles-001
+      - REQ-driver-field-001
+      - REQ-driver-assistant-001
+  - type: modified
+    target_id: REQ-experience-001
+    changes:
+      description: LetzRyd should present a premium, coherent, role-aware product experience because owners and drivers need to trust operational decisions shown in the interface. The visual system must make service areas easy to distinguish, provide clear confirmation after actions, and use engaging map movement without hiding important operational details.
+- domain: access
+  operations:
+  - type: added
+    requirement:
+      id: REQ-access-001
+      title: Role-Separated Owner and Driver Workspaces
+      status: active
+      keywords:
+      - MUST
+      description: Fleet owners and drivers must have separate workspaces because each role makes different decisions and must not see information outside its responsibility. This separation reduces operational risk by ensuring drivers only see their own trips, expenses, repair reports, vehicle guidance, and assistant conversations while owners can oversee the full fleet.
+      scenarios:
+      - name: Owner sees fleet-wide workspace
+        given: A fleet owner is using LetzRyd
+        when: the owner opens the main workspace
+        then: The owner sees navigation entries for fleet overview, drivers, vehicles, trips, workshop, profitability, alerts, access control, and insurance or accidents, and sees no driver-only expense submission prompt as the primary action
+      - name: Driver sees only driver workspace
+        given: A driver is using LetzRyd
+        when: the driver opens the main workspace
+        then: The driver sees navigation entries only for field expenses, own trips, in-route repairs, vehicle assistant, and assigned vehicle information, and cannot see fleet-wide profitability, all-driver leaderboard, access control, or city comparison views
+      refs: []
+      added_by: 001-letzryd-fleet-platform
+- domain: owner-operations
+  operations:
+  - type: added
+    requirement:
+      id: REQ-owner-operations-001
+      title: Owner Profitability, Expenses, Alerts, Access, and Insurance Oversight
+      status: active
+      keywords:
+      - MUST
+      description: Fleet owners must be able to understand profitability, expenses, city performance, operational alerts, access activity, and insurance events because these views guide where to add vehicles, which costs need control, and which risks need attention. Alerts and logs must identify concrete pending or unusual conditions so owners can prioritize follow-up rather than manually reviewing every record.
+      scenarios:
+      - name: Owner reviews financial and city performance
+        given: Fleet records include revenue, expenses, city activity, and utilization data
+        when: the owner opens profitability, expenses, and city comparison views
+        then: The owner sees overall profitability, expense totals for maintenance, insurance, fuel, toll payments, penalties, workshop costs, and parking, plus a city leaderboard ordered by profitability with each city or area showing its rank and financial summary
+      - name: Owner reviews alerts, access, and insurance risk
+        given: Fleet records include idle vehicles, unassigned vehicles, repair frequency, deposits, invoices, settlements, staff permissions, logs, accident reports, and insurance details
+        when: the owner opens operations, access, and insurance views
+        then: The operational alerts view lists warnings for vehicles idle more than three days, unassigned vehicles, vehicles with too many recent repairs, pending deposits, pending invoices, and pending settlements, while access control shows a role permission matrix, audit log, system events log, user activity log, and insurance or accident records with related plan changes
+      refs: []
+      added_by: 001-letzryd-fleet-platform
+  - type: modified
+    target_id: REQ-owner-operations-001
+    changes:
+      refs:
+      - REQ-fleet-001
+      - REQ-drivers-001
+      - REQ-vehicles-001
+      - REQ-workshop-001
+      - REQ-trips-001
+- domain: fleet
+  operations:
+  - type: added
+    requirement:
+      id: REQ-fleet-001
+      title: Fleet Status, Live Tracking, Utilization, and Swap Assistance
+      status: active
+      keywords:
+      - MUST
+      description: Fleet owners must see the current operating state of the fleet because dispatch decisions depend on which vehicles are occupied, free, deployed, idle, or under repair. The live tracking and swap assistant views must make movement, assignment, and replacement decisions understandable at a glance so owners can act during daily operations.
+      scenarios:
+      - name: Owner reviews fleet status and moving map
+        given: The fleet contains vehicles in occupied, free, deployed, idle, and workshop states
+        when: the owner opens the fleet status and live tracking views
+        then: The fleet status page groups every vehicle into occupied, free, or deployed categories, and the tracking map shows moving vehicle icons that reveal driver name, vehicle number, current speed, and destination when selected
+      - name: Owner receives replacement suggestions
+        given: A vehicle assigned to a driver is marked for workshop service and at least two replacement vehicles are available
+        when: the owner opens the swap assistant for that workshop-bound vehicle
+        then: The swap assistant lists replacement vehicles with availability, relative proximity or suitability, current status, and a best replacement recommendation for that driver
+      refs: []
+      added_by: 001-letzryd-fleet-platform
+  - type: modified
+    target_id: REQ-fleet-001
+    changes:
+      refs:
+      - REQ-vehicles-001
+      - REQ-drivers-001
+      - REQ-workshop-001
+- domain: vehicles
+  operations:
+  - type: added
+    requirement:
+      id: REQ-vehicles-001
+      title: Vehicle Profiles, Manuals, Fuel, Diagnostics, and Health
+      status: active
+      keywords:
+      - MUST
+      description: Fleet owners and assigned drivers must be able to inspect vehicle details and operating guidance because vehicle readiness and safe operation determine whether trips can be completed reliably. Vehicle condition, diagnostic-style readings, fuel patterns, and guidance must be presented in one coherent profile so users can identify issues without searching across unrelated screens.
+      scenarios:
+      - name: User reviews complete vehicle profile
+        given: A vehicle exists with registration, model, type, assigned driver, and current status
+        when: an owner or assigned driver opens that vehicle profile
+        then: The vehicle profile displays registration number, model, type, assigned driver, current status, health summary, manual topics, and frequently asked questions in clearly labeled sections
+      - name: Owner reviews operating condition
+        given: A vehicle has recent trips, fuel entries, maintenance records, and diagnostic-style readings
+        when: the owner opens the operating condition section
+        then: The vehicle profile shows live-style readings, fuel used per trip, average fuel consumption, a tamper indicator marked as normal or suspicious, and a health summary marked healthy, attention needed, or critical
+      refs: []
+      added_by: 001-letzryd-fleet-platform

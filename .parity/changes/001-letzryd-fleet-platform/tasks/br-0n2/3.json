@@ -1,0 +1,9 @@
+{
+  "id": "3",
+  "subject": "Build owner driver profile detail",
+  "description": "Create /owner/drivers/[id] profile detail with score, behavior summary, trip and incident history, and navigation from leaderboard/list rows.",
+  "activeForm": "Building driver profiles",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

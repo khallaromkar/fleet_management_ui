@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --color-page: #f4f7fb;
+  --color-panel: #ffffff;
+  --color-elevated: #ffffff;
+  --color-muted-surface: #eef3f8;
+  --color-inverse: #0b1220;
+  --color-ink: #0b1220;
+  --color-muted: #64748b;
+  --color-border: #dbe4ef;
+  --color-brand: #1767f2;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --radius-card: 20px;
+  --radius-control: 14px;
+  --shadow-card: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--color-page);
+  --color-foreground: var(--color-ink);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-50: #eef7ff;
+  --color-brand-100: #d9edff;
+  --color-brand-200: #bce0ff;
+  --color-brand-300: #8ecbff;
+  --color-brand-400: #58abff;
+  --color-brand-500: #2f86ff;
+  --color-brand-600: #1767f2;
+  --color-brand-700: #1452c4;
+  --color-brand-800: #17479a;
+  --color-brand-900: #183f79;
+  --color-brand-950: #10284d;
+
+  --color-ink-50: #f6f8fb;
+  --color-ink-100: #e9eef5;
+  --color-ink-200: #cfd9e8;
+  --color-ink-300: #a8b8ce;
+  --color-ink-400: #7b90ad;
+  --color-ink-500: #5c718f;
+  --color-ink-600: #465873;
+  --color-ink-700: #39475d;
+  --color-ink-800: #2f3b4d;
+  --color-ink-900: #1f2937;
+  --color-ink-950: #0b1220;
+
+  --color-accent-cyan: #08b8d8;
+  --color-accent-emerald: #10b981;
+  --color-accent-amber: #f59e0b;
+  --color-accent-rose: #f43f5e;
+  --color-accent-violet: #8b5cf6;
+  --color-accent-indigo: #6366f1;
+
+  --color-surface-page: #f4f7fb;
+  --color-surface-panel: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-muted: #eef3f8;
+  --color-surface-inverse: #0b1220;
+
+  --color-status-success: #16a34a;
+  --color-status-warning: #d97706;
+  --color-status-danger: #dc2626;
+  --color-status-info: #2563eb;
+  --color-status-neutral: #64748b;
+
+  --color-service-drivers: #2563eb;
+  --color-service-vehicles: #0891b2;
+  --color-service-trips: #7c3aed;
+  --color-service-fleet: #059669;
+  --color-service-workshop: #ea580c;
+  --color-service-finance: #ca8a04;
+  --color-service-alerts: #e11d48;
+  --color-service-access: #4f46e5;
+  --color-service-insurance: #0d9488;
+  --color-service-assistant: #9333ea;
+
+  --shadow-card: 0 18px 45px rgba(15, 23, 42, 0.08);
+  --shadow-glow: 0 20px 50px rgba(47, 134, 255, 0.2);
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.875rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(47, 134, 255, 0.14), transparent 32rem),
+    var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(47, 134, 255, 0.18);
+  color: var(--color-ink);
+}
+
+@keyframes routePlayback {
+  0% {
+    stroke-dashoffset: 980;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes waypointPulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes vehicleBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.route-playback-line {
+  stroke-dasharray: 980;
+  animation: routePlayback 9s ease-in-out infinite alternate;
+}
+
+.route-waypoint-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: waypointPulse 2.4s ease-in-out infinite;
+}
+
+.route-vehicle-marker {
+  animation: vehicleBob 1.8s ease-in-out infinite;
+}

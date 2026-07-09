@@ -1,0 +1,16 @@
+{
+  "id": "2",
+  "subject": "Remove driver-facing debug callouts",
+  "description": "Remove or productize visible debug-style callouts from driver trips, repairs, expenses, and related pages without changing driver functionality.",
+  "activeForm": "Removing driver-facing debug callouts",
+  "status": "completed",
+  "blocks": [
+    "1"
+  ],
+  "blockedBy": [
+    "3"
+  ],
+  "metadata": {
+    "story": "br-htv"
+  }
+}

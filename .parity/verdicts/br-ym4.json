@@ -1,0 +1,12 @@
+{
+  "story_id": "br-ym4",
+  "verdict": "green",
+  "kind": "build",
+  "command": "source .parity/runtime.sh\nPORT=$PARITY_DEV_SERVER_PORT\n(fuser -k \"${PORT}/tcp\" 2>/dev/null || pkill -f parity_dev_server 2>/dev/null || true)\nnpm run build",
+  "tests_passed": null,
+  "tests_failed": null,
+  "summary_line": null,
+  "captured_at": "2026-07-08T08:15:13.247784235+00:00",
+  "code_fingerprint": "36972bf9a0a6bd1ed9313727627a61cd694958d91ebcfddc7042d981bc16e176",
+  "provenance": "tool_layer"
+}

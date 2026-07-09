@@ -1,0 +1,14 @@
+{
+  "id": "2",
+  "subject": "Build driver trip logging page",
+  "description": "Add /driver/trips with Arjun-scoped own-trip list, create flow using tripsRepository/createTrip, and assigned vehicle filtering.",
+  "activeForm": "Building driver trip logging page",
+  "status": "completed",
+  "blocks": [
+    "3"
+  ],
+  "blockedBy": [],
+  "metadata": {
+    "story": "br-u0t"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "2",
+  "subject": "Implement repository persistence boundary",
+  "description": "Create lib/data/repository.ts storing a versioned LetzRydDemoState object under letzryd.demo.v1 with localStorage hydration, safe fallback for corrupt data, random id generation using crypto.randomUUID fallback, and future API-shaped list/create/update methods.",
+  "activeForm": "Implementing repository persistence boundary",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

@@ -1,0 +1,12 @@
+{
+  "id": "3",
+  "subject": "Set up fleet UI tokens and icon dependency",
+  "description": "Add LetzRyd service design tokens to the global Tailwind v4 theme and install Lucide React icons required by the story.",
+  "activeForm": "Setting up fleet UI tokens and icon dependency",
+  "status": "completed",
+  "blocks": [
+    "4",
+    "2"
+  ],
+  "blockedBy": []
+}

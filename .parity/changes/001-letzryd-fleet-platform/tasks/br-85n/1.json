@@ -1,0 +1,10 @@
+{
+  "id": "1",
+  "subject": "Implement assistant sample answer lookup",
+  "description": "Add a typed askAssistant(question) sample lookup with deterministic answers for vehicle warning lights, tyre pressure, battery, noise, and a safe fallback without network calls.",
+  "activeForm": "Implementing assistant lookup",
+  "owner": "Vihan",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

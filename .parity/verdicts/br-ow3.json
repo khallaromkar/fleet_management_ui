@@ -1,0 +1,12 @@
+{
+  "story_id": "br-ow3",
+  "verdict": "green",
+  "kind": "build",
+  "command": "npm run build",
+  "tests_passed": null,
+  "tests_failed": null,
+  "summary_line": null,
+  "captured_at": "2026-07-08T08:25:07.935797401+00:00",
+  "code_fingerprint": "7f9aa82d10ea14ec924bd662a28fc1f97777321c55bedcbb9c1903cd672db310",
+  "provenance": "tool_layer"
+}

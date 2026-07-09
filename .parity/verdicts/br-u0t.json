@@ -1,0 +1,12 @@
+{
+  "story_id": "br-u0t",
+  "verdict": "green",
+  "kind": "build",
+  "command": "npm run build",
+  "tests_passed": null,
+  "tests_failed": null,
+  "summary_line": null,
+  "captured_at": "2026-07-08T11:18:10.759928325+00:00",
+  "code_fingerprint": "9b73a831285922f140f5e45303df1d481e8dfd034fb5ea1d217fe18ef47a5537",
+  "provenance": "tool_layer"
+}

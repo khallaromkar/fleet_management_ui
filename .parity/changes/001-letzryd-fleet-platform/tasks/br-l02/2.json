@@ -1,0 +1,9 @@
+{
+  "id": "2",
+  "subject": "Build owner vehicle list and detail pages",
+  "description": "Implement /owner/vehicles and /owner/vehicles/[id] using shared vehicle components with links from the owner cockpit as needed.",
+  "activeForm": "Building owner vehicle pages",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

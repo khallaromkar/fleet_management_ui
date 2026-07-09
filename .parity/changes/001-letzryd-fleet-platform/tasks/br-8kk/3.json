@@ -1,0 +1,11 @@
+{
+  "id": "3",
+  "subject": "Tighten driver vehicle guidance",
+  "description": "Ensure /driver/vehicle reuses vehicle profile panels in driver-safe mode and gives drivers clear repair-report guidance without exposing owner workshop analytics.",
+  "activeForm": "Tightening driver vehicle guidance",
+  "status": "completed",
+  "blocks": [
+    "2"
+  ],
+  "blockedBy": []
+}

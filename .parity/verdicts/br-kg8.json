@@ -1,0 +1,12 @@
+{
+  "story_id": "br-kg8",
+  "verdict": "green",
+  "kind": "build",
+  "command": "npm run build",
+  "tests_passed": null,
+  "tests_failed": null,
+  "summary_line": null,
+  "captured_at": "2026-07-08T09:57:03.181720778+00:00",
+  "code_fingerprint": "0732325947281af6a77ab21b358b49b4e4511c931b30333a52d4b8e6120ae560",
+  "provenance": "tool_layer"
+}

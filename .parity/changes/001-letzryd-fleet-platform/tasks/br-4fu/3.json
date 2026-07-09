@@ -1,0 +1,9 @@
+{
+  "id": "3",
+  "subject": "Extend workshop data and calculations",
+  "description": "Add workshop-facing seed data and helper functions for maintenance schedule, repair tracking, bulletins, costs, and performance summaries.",
+  "activeForm": "Extending workshop data",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

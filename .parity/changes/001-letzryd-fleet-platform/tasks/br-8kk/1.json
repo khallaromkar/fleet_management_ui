@@ -1,0 +1,11 @@
+{
+  "id": "1",
+  "subject": "Build driver repair reporting screen",
+  "description": "Add the missing /driver/repairs route and client UI for in-route repair report creation scoped to the active driver and assigned vehicle, storing photo metadata only.",
+  "activeForm": "Building driver repair reporting screen",
+  "status": "completed",
+  "blocks": [
+    "2"
+  ],
+  "blockedBy": []
+}

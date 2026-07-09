@@ -1,0 +1,9 @@
+{
+  "id": "2",
+  "subject": "Build owner operations pages",
+  "description": "Create the required owner routes `/owner/profitability`, `/owner/alerts`, `/owner/access-control`, and `/owner/insurance` using existing visual patterns, chart cards, ranked tables, dummy audit records, and role-separated owner navigation.",
+  "activeForm": "Building owner operations pages",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

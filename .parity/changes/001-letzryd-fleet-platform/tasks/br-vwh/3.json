@@ -1,0 +1,9 @@
+{
+  "id": "3",
+  "subject": "Wire owner fleet page and navigation surface",
+  "description": "Added /owner/fleet page and verified the dev preview route returns 200 with Fleet status, Nabha, Patiala, Ludhiana, and Swap assistant content present.",
+  "activeForm": "Wiring owner fleet page and navigation surface",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

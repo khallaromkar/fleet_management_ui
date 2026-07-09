@@ -1,0 +1,9 @@
+{
+  "id": "3",
+  "subject": "Verify build and preview surfaces",
+  "description": "Run targeted lint/build checks and preview probes for changed owner and driver surfaces before story verification and closure.",
+  "activeForm": "Verifying build and preview",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

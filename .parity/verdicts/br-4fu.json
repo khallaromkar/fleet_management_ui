@@ -1,0 +1,12 @@
+{
+  "story_id": "br-4fu",
+  "verdict": "green",
+  "kind": "build_and_test",
+  "command": "npm run lint && npm test --if-present",
+  "tests_passed": null,
+  "tests_failed": null,
+  "summary_line": "\n> scaffold-tmp@0.1.0 lint\n> eslint",
+  "captured_at": "2026-07-08T10:47:47.522715414+00:00",
+  "code_fingerprint": "765499ddde477dbd8000116bb5d4bb044cf576e0f42ec7c68dcc1e7de75584b0",
+  "provenance": "tool_layer"
+}

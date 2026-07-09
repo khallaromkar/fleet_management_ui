@@ -1,0 +1,13 @@
+{
+  "id": "2",
+  "subject": "Verify shell routes and close story",
+  "description": "Run targeted route checks, full lint/build/test verification where available, verify_story, completion logging, and guarded close.",
+  "activeForm": "Verifying shell routes and closing story",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "1",
+    "3",
+    "4"
+  ]
+}

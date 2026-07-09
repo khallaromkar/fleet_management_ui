@@ -1,0 +1,9 @@
+{
+  "id": "3",
+  "subject": "Verify owner operations story",
+  "description": "Run targeted route checks while iterating, then full lint/build verification, preview probes, `verify_story`, completion record, and guarded story closure.",
+  "activeForm": "Verifying owner operations story",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

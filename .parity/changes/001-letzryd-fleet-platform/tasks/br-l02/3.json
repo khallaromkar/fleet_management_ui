@@ -1,0 +1,12 @@
+{
+  "id": "3",
+  "subject": "Build driver vehicle page and verify",
+  "description": "Implement /driver/vehicle using assigned vehicle data, ensure navigation wires to it, and run targeted/full verification.",
+  "activeForm": "Building driver vehicle page and verifying",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [],
+  "metadata": {
+    "depends_on": "Task #1 and #2"
+  }
+}

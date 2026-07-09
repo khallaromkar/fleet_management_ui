@@ -1,0 +1,12 @@
+{
+  "story_id": "br-htv",
+  "verdict": "green",
+  "kind": "build",
+  "command": "npm run build",
+  "tests_passed": null,
+  "tests_failed": null,
+  "summary_line": null,
+  "captured_at": "2026-07-08T13:40:00.139717210+00:00",
+  "code_fingerprint": "e985c425e2f3898012c21e67eeed45b08b84066764a5b48b0c9fbcc11136fba7",
+  "provenance": "tool_layer"
+}

@@ -1,0 +1,12 @@
+{
+  "story_id": "br-vwh",
+  "verdict": "green",
+  "kind": "build",
+  "command": "source .parity/runtime.sh\nPORT=$PARITY_DEV_SERVER_PORT\nfuser -k \"${PORT}/tcp\" 2>/dev/null || pkill -f parity_dev_server 2>/dev/null || true\nrm -rf /workspace/.next/cache 2>/dev/null || true\nnpm run build",
+  "tests_passed": null,
+  "tests_failed": null,
+  "summary_line": null,
+  "captured_at": "2026-07-08T10:35:12.202062988+00:00",
+  "code_fingerprint": "e884183d30dd9bbec7e85e31e3065e27114d0be72837ccdaf5fe7257268fd085",
+  "provenance": "tool_layer"
+}

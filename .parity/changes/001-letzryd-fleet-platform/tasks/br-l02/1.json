@@ -1,0 +1,9 @@
+{
+  "id": "1",
+  "subject": "Add shared vehicle profile data and components",
+  "description": "Create reusable vehicle data/model helpers and shared UI sections for profile, manual, diagnostics, fuel, and health panels used by owner and driver vehicle pages.",
+  "activeForm": "Adding shared vehicle data and components",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

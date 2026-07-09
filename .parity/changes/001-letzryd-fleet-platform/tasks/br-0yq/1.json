@@ -1,0 +1,9 @@
+{
+  "id": "1",
+  "subject": "Add owner operations data helpers",
+  "description": "Add or reuse typed calculation helpers for profitability metrics, expense breakdowns, city leaderboard, alerts, access logs, and insurance summaries from the existing demo repository data.",
+  "activeForm": "Adding owner operations data helpers",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

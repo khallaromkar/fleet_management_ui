@@ -1,0 +1,14 @@
+{
+  "id": "1",
+  "subject": "Implement landing owner and driver routes",
+  "description": "Replace the scaffold root page and add /owner and /driver workspace pages using the shared shell, premium service-card grid, and responsive frame.",
+  "activeForm": "Implementing landing owner and driver routes",
+  "status": "completed",
+  "blocks": [
+    "2"
+  ],
+  "blockedBy": [
+    "3",
+    "4"
+  ]
+}

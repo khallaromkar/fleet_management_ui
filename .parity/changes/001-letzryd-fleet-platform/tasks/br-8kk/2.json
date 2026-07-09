@@ -1,0 +1,12 @@
+{
+  "id": "2",
+  "subject": "Verify driver repair story",
+  "description": "Run targeted checks, full lint/build, self-check the changed routes, and close story br-8kk after verify_story passes.",
+  "activeForm": "Verifying driver repair story",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": [
+    "1",
+    "3"
+  ]
+}

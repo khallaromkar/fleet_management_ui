@@ -1,0 +1,9 @@
+{
+  "id": "1",
+  "subject": "Verify workshop workflow",
+  "description": "Run targeted/static checks, full build, route self-check, verify_story, and close the story with completion metadata.",
+  "activeForm": "Verifying workshop workflow",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

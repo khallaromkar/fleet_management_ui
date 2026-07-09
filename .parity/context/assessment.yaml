@@ -1,0 +1,37 @@
+git_hash: ''
+assessed_at: 2026-07-08T14:41:40.537083655+00:00
+tech_stack:
+  frontend:
+    framework: Next.js 16
+    language: TypeScript
+    styling: Tailwind CSS
+  backend:
+    runtime: Node.js
+    language: TypeScript
+conventions:
+  source_dir: src
+  test_location: separate directory
+domains:
+- name: app
+  files:
+  - src/app/page.tsx
+  - src/app/globals.css
+  - src/app/layout.tsx
+  - src/app/not-found.tsx
+  - src/app/favicon.ico
+codebase_metrics:
+  source_files: 49
+  test_files: 0
+deep_analysis:
+  analyzed_at: 2026-07-08T14:41:43.395428317+00:00
+  files_analyzed:
+  - src/app/page.tsx
+  architectural_patterns:
+  - 'Role-based workspace separation: The application is designed around distinct user roles (Owner and Driver), each with tailored interfaces and functionality.'
+  - 'Component-based UI design: React components are used to modularize the UI, with reusable elements like roleCards and icons.'
+  conventions_detailed:
+    models: Data models are represented as JavaScript objects (e.g., roleCards array) with structured properties like title, href, icon, and description.
+    routing: Routes are defined using Next.js's file-based routing system, with links pointing to specific paths (e.g., '/owner', '/driver').
+  domain_relationships:
+  - Owner → Driver (Owner has oversight over drivers, including analytics, leaderboard, and workshop activity.)
+  - Driver → Vehicle (Drivers interact with assigned vehicles for trips, expenses, and repair reports.)

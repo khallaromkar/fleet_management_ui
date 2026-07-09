@@ -1,0 +1,14 @@
+{
+  "id": "4",
+  "subject": "Build shared role-aware shell components",
+  "description": "Create shared App Router layout/navigation primitives and role-specific navigation arrays for owner and driver workspaces.",
+  "activeForm": "Building shared role-aware shell components",
+  "status": "completed",
+  "blocks": [
+    "1",
+    "2"
+  ],
+  "blockedBy": [
+    "3"
+  ]
+}

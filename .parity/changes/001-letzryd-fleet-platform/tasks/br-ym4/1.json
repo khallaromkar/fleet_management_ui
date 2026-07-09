@@ -1,0 +1,9 @@
+{
+  "id": "1",
+  "subject": "Add calculations and formatting helpers",
+  "description": "Create lib/data/calculations.ts and formatting helpers with derived metrics for driver score, dead kilometers, vehicle health, swap suggestions, workshop metrics, and display formatting used by future UI stories.",
+  "activeForm": "Adding calculations and formatting helpers",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

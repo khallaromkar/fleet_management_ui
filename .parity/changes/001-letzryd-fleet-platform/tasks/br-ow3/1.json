@@ -1,0 +1,9 @@
+{
+  "id": "1",
+  "subject": "Add shared UI primitive components",
+  "description": "Create reusable form, feedback, badge, stat card, empty state, responsive grid, and section header primitives that match the LetzRyd visual system and accessibility requirements.",
+  "activeForm": "Adding shared UI primitives",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "2",
+  "subject": "Add progressive speech controls",
+  "description": "Guard Web Speech API recognition and synthesis behind feature detection, show unsupported notice, support recognized editable text, and never require voice for typed chat.",
+  "activeForm": "Adding speech controls",
+  "owner": "Vihan",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

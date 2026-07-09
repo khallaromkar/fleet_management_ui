@@ -1,0 +1,9 @@
+{
+  "id": "1",
+  "subject": "Add fleet route data calculations",
+  "description": "Added Punjab route distance/dead-kilometer coordinates, seeded Nabha→Patiala and Ludhiana-bound fleet records, and fleet utilization/operations summary calculations. Targeted lint passed for calculations and seed files.",
+  "activeForm": "Adding fleet route data calculations",
+  "status": "completed",
+  "blocks": [],
+  "blockedBy": []
+}

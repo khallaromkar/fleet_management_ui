@@ -1,0 +1,56 @@
+[
+  {
+    "id": "fuel-bolero-001",
+    "vehicleId": "veh-bolero-4550",
+    "tripId": "trip-pune-airport",
+    "fuelUsedLiters": 24,
+    "averageConsumption": 13.8,
+    "tamperStatus": "normal",
+    "createdAt": "2026-07-07T20:30:00.000Z"
+  },
+  {
+    "id": "fuel-ertiga-001",
+    "vehicleId": "veh-ertiga-7781",
+    "tripId": "trip-mumbai-nashik",
+    "fuelUsedLiters": 20,
+    "averageConsumption": 11.1,
+    "tamperStatus": "suspicious",
+    "createdAt": "2026-07-07T19:20:00.000Z"
+  },
+  {
+    "id": "fuel-traveller-001",
+    "vehicleId": "veh-traveller-3140",
+    "tripId": "trip-nabha-patiala",
+    "fuelUsedLiters": 5.4,
+    "averageConsumption": 8.7,
+    "tamperStatus": "normal",
+    "createdAt": "2026-07-08T02:50:00.000Z"
+  },
+  {
+    "id": "fuel-camry-001",
+    "vehicleId": "veh-camry-3310",
+    "tripId": "trip-delhi-igi",
+    "fuelUsedLiters": 5.8,
+    "averageConsumption": 16.2,
+    "tamperStatus": "normal",
+    "createdAt": "2026-07-09T06:40:00.000Z"
+  },
+  {
+    "id": "fuel-passat-001",
+    "vehicleId": "veh-passat-8820",
+    "tripId": "trip-blr-electronic-city",
+    "fuelUsedLiters": 0,
+    "averageConsumption": 0,
+    "tamperStatus": "normal",
+    "createdAt": "2026-07-09T05:30:00.000Z"
+  },
+  {
+    "id": "fuel-transit-001",
+    "vehicleId": "veh-transit-5560",
+    "tripId": "trip-hyd-rgia",
+    "fuelUsedLiters": 14.2,
+    "averageConsumption": 9.8,
+    "tamperStatus": "normal",
+    "createdAt": "2026-07-09T04:15:00.000Z"
+  }
+]

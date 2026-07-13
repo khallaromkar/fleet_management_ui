@@ -1,0 +1,9 @@
+[
+  { "city": "Mumbai",    "revenue": 924000, "expenses": 312000, "utilization": 0.82 },
+  { "city": "Pune",      "revenue": 784000, "expenses": 244000, "utilization": 0.76 },
+  { "city": "Nashik",    "revenue": 318000, "expenses": 109000, "utilization": 0.64 },
+  { "city": "Patiala",   "revenue": 212000, "expenses":  74000, "utilization": 0.71 },
+  { "city": "Delhi",     "revenue": 842000, "expenses": 268000, "utilization": 0.79 },
+  { "city": "Bengaluru", "revenue": 912000, "expenses": 298000, "utilization": 0.84 },
+  { "city": "Hyderabad", "revenue": 614000, "expenses": 196000, "utilization": 0.72 }
+]

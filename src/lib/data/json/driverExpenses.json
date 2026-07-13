@@ -1,0 +1,101 @@
+[
+  {
+    "id": "expense-arjun-toll",
+    "driverId": "drv-arjun",
+    "amount": 780,
+    "category": "toll",
+    "receiptName": "expressway-toll.jpg",
+    "approvalStatus": "pending",
+    "reimbursed": false,
+    "createdAt": "2026-07-07T14:10:00.000Z"
+  },
+  {
+    "id": "expense-neha-fuel",
+    "driverId": "drv-neha",
+    "amount": 3200,
+    "category": "fuel",
+    "receiptName": "nashik-fuel-slip.jpg",
+    "approvalStatus": "approved",
+    "reimbursed": true,
+    "createdAt": "2026-07-06T12:20:00.000Z"
+  },
+  {
+    "id": "expense-ravi-parking",
+    "driverId": "drv-ravi",
+    "amount": 260,
+    "category": "parking",
+    "approvalStatus": "rejected",
+    "reimbursed": false,
+    "createdAt": "2026-07-04T18:05:00.000Z"
+  },
+  {
+    "id": "expense-john-fuel",
+    "driverId": "drv-john",
+    "amount": 1850,
+    "category": "fuel",
+    "receiptName": "iocl-aerocity-receipt.jpg",
+    "approvalStatus": "approved",
+    "reimbursed": true,
+    "createdAt": "2026-07-09T06:30:00.000Z"
+  },
+  {
+    "id": "expense-john-toll",
+    "driverId": "drv-john",
+    "amount": 145,
+    "category": "toll",
+    "receiptName": "nh48-toll-receipt.jpg",
+    "approvalStatus": "pending",
+    "reimbursed": false,
+    "createdAt": "2026-07-08T16:45:00.000Z"
+  },
+  {
+    "id": "expense-john-parking",
+    "driverId": "drv-john",
+    "amount": 220,
+    "category": "parking",
+    "receiptName": "igi-t3-parking-slip.jpg",
+    "approvalStatus": "pending",
+    "reimbursed": false,
+    "createdAt": "2026-07-08T14:20:00.000Z"
+  },
+  {
+    "id": "expense-anna-fuel",
+    "driverId": "drv-anna",
+    "amount": 2200,
+    "category": "fuel",
+    "receiptName": "reliance-silk-board-receipt.jpg",
+    "approvalStatus": "approved",
+    "reimbursed": true,
+    "createdAt": "2026-07-09T04:50:00.000Z"
+  },
+  {
+    "id": "expense-anna-meal",
+    "driverId": "drv-anna",
+    "amount": 180,
+    "category": "meal",
+    "receiptName": "highway-dhaba-receipt.jpg",
+    "approvalStatus": "pending",
+    "reimbursed": false,
+    "createdAt": "2026-07-09T05:15:00.000Z"
+  },
+  {
+    "id": "expense-emma-toll",
+    "driverId": "drv-emma",
+    "amount": 280,
+    "category": "toll",
+    "receiptName": "orr-shamshabad-toll.jpg",
+    "approvalStatus": "approved",
+    "reimbursed": true,
+    "createdAt": "2026-07-09T03:50:00.000Z"
+  },
+  {
+    "id": "expense-emma-fuel",
+    "driverId": "drv-emma",
+    "amount": 3400,
+    "category": "fuel",
+    "receiptName": "hpcl-rgia-road-receipt.jpg",
+    "approvalStatus": "pending",
+    "reimbursed": false,
+    "createdAt": "2026-07-08T21:00:00.000Z"
+  }
+]

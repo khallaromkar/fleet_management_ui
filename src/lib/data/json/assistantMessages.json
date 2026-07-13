@@ -1,0 +1,18 @@
+[
+  {
+    "id": "asst-question-warning",
+    "role": "driver",
+    "text": "What should I do if the amber engine light stays on?",
+    "source": "typed",
+    "createdAt": "2026-07-08T04:28:00.000Z",
+    "spoken": false
+  },
+  {
+    "id": "asst-answer-warning",
+    "role": "assistant",
+    "text": "Reduce speed, avoid hard acceleration, and share the diagnostic code with operations. If the engine temperature rises or the light flashes, stop safely and call the workshop desk.",
+    "source": "sample-response",
+    "createdAt": "2026-07-08T04:28:05.000Z",
+    "spoken": true
+  }
+]

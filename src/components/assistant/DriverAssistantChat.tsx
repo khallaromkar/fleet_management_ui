@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { suggestedAssistantQuestions } from "@/lib/assistant";
-import { clearJarvisHistory, streamChat, type JarvisStrategy } from "@/lib/jarvis";
+import { clearJarvisHistory, streamSmartChat, type JarvisStrategy, type JarvisPipeline } from "@/lib/jarvis";
 import { clearAssistantMessages, createAssistantMessage, subscribeToDemoState } from "@/lib/data/repository";
 import type { AssistantMessage, AssistantMessageStrategy, LetzRydDemoState } from "@/lib/data/types";
 import { formatDateTime } from "@/lib/format";
@@ -95,7 +95,13 @@ function getSortedMessages(state: LetzRydDemoState): AssistantMessage[] {
 }
 
 const STRATEGY_LABEL: Record<JarvisStrategy, string> = {
-  rag: "RAG", kg: "KG", kg_miss: "KG miss", kg_error: "KG error",
+  rag: "from manual", kg: "KG", kg_miss: "KG miss", kg_error: "KG error",
+  user_data: "from your data",
+};
+
+const PIPELINE_LABEL: Record<JarvisPipeline, string> = {
+  car:  "from manual",
+  data: "from your data",
 };
 
 function containsWakeWord(t: string): boolean {
@@ -227,8 +233,9 @@ function MessageBubble({ message }: { message: AssistantMessage | ChatMessage })
           <span className="text-[11px] text-ink-400">{formatDateTime(message.createdAt)}</span>
           {message.source === "jarvis" && message.strategy && (
             <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
-              message.strategy === "kg" ? "bg-emerald-50 text-emerald-600"
-              : message.strategy === "rag" ? "bg-brand-50 text-brand-600"
+              message.strategy === "kg"        ? "bg-emerald-50 text-emerald-600"
+              : message.strategy === "rag"     ? "bg-emerald-50 text-emerald-600"
+              : message.strategy === "user_data" ? "bg-brand-50 text-brand-600"
               : "bg-amber-50 text-amber-600"
             }`}>
               {STRATEGY_LABEL[message.strategy as JarvisStrategy] ?? message.strategy}
@@ -384,7 +391,7 @@ export function DriverAssistantChat({ initialState, activeDriverId: _ }: DriverA
   useEffect(() => { wakeStateRef.current = wakeState; }, [wakeState]);
   useEffect(() => { currentSessionRef.current = currentSession; }, [currentSession]);
 
-  const USE_KG = true;
+  const USE_KG = true; // kept for reference — streamSmartChat always sends use_kg: true
 
   // ── Session helpers ───────────────────────────────────────────────────────
 
@@ -497,9 +504,11 @@ export function DriverAssistantChat({ initialState, activeDriverId: _ }: DriverA
     appendToSession(toSessionMsg(driverMsg));
 
     let buf = "";
+    let routedPipeline: JarvisPipeline | undefined = undefined;
 
-    const ctrl = streamChat(trimmed, USE_KG, {
+    const ctrl = streamSmartChat(trimmed, "driver-assistant", {}, {
       onThinking: () => setStreamingStatus("thinking"),
+      onRouted: (pipeline) => { routedPipeline = pipeline; },
       onToken: (t) => {
         buf += t;
         setStreamingText(buf);
@@ -507,6 +516,10 @@ export function DriverAssistantChat({ initialState, activeDriverId: _ }: DriverA
       },
       onDone: (done) => {
         const answer = buf || "No answer returned.";
+        // Prefer the routed pipeline label, fall back to done.strategy
+        const strategyLabel = routedPipeline
+          ? PIPELINE_LABEL[routedPipeline]
+          : (STRATEGY_LABEL[done.strategy as JarvisStrategy] ?? done.strategy);
         void createAssistantMessage({
           role: "assistant", text: answer, source: "jarvis",
           strategy: done.strategy as AssistantMessageStrategy,
@@ -521,6 +534,9 @@ export function DriverAssistantChat({ initialState, activeDriverId: _ }: DriverA
         } else {
           goIdle();
         }
+
+        // Log the pipeline so developers can see routing in the console
+        console.debug(`[Jarvis] pipeline=${routedPipeline ?? "unknown"} strategy=${done.strategy} label="${strategyLabel}"`);
       },
       onError: (msg) => {
         setStreamingStatus("error");

@@ -1,0 +1,65 @@
+[
+  {
+    "vehicleId": "veh-bolero-4550",
+    "driverId": "drv-arjun",
+    "currentSpeed": 54,
+    "destination": "Mumbai Airport",
+    "routeName": "Pune-Mumbai express block",
+    "progress": 0.62,
+    "coordinates": { "lat": 18.755, "lng": 73.405 }
+  },
+  {
+    "vehicleId": "veh-ertiga-7781",
+    "driverId": "drv-neha",
+    "currentSpeed": 72,
+    "destination": "Nashik Road",
+    "routeName": "Mumbai-Nashik shuttle",
+    "progress": 0.44,
+    "coordinates": { "lat": 19.318, "lng": 73.054 }
+  },
+  {
+    "vehicleId": "veh-traveller-3140",
+    "driverId": "drv-harpreet",
+    "currentSpeed": 62,
+    "destination": "Patiala Bus Stand",
+    "routeName": "Nabha→Patiala staff transfer",
+    "progress": 0.58,
+    "coordinates": { "lat": 30.352, "lng": 76.287 }
+  },
+  {
+    "vehicleId": "veh-tempo-7205",
+    "driverId": "drv-gurleen",
+    "currentSpeed": 68,
+    "destination": "Ludhiana",
+    "routeName": "Patiala→Ludhiana shuttle",
+    "progress": 0.36,
+    "coordinates": { "lat": 30.478, "lng": 76.318 }
+  },
+  {
+    "vehicleId": "veh-camry-3310",
+    "driverId": "drv-john",
+    "currentSpeed": 72,
+    "destination": "IGI Airport T3",
+    "routeName": "Connaught Place→IGI express",
+    "progress": 0.71,
+    "coordinates": { "lat": 28.5848, "lng": 77.138 }
+  },
+  {
+    "vehicleId": "veh-passat-8820",
+    "driverId": "drv-anna",
+    "currentSpeed": 48,
+    "destination": "Electronic City Phase 1",
+    "routeName": "KR Puram→Electronic City",
+    "progress": 0.48,
+    "coordinates": { "lat": 12.895, "lng": 77.651 }
+  },
+  {
+    "vehicleId": "veh-transit-5560",
+    "driverId": "drv-emma",
+    "currentSpeed": 62,
+    "destination": "RGIA Terminal",
+    "routeName": "Secunderabad→RGIA shuttle",
+    "progress": 0.62,
+    "coordinates": { "lat": 17.312, "lng": 78.458 }
+  }
+]

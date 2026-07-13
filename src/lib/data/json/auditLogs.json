@@ -1,0 +1,16 @@
+[
+  {
+    "id": "audit-driver-create",
+    "actor": "Owner demo",
+    "action": "Created onboarding draft for Kavita Patil",
+    "serviceArea": "drivers",
+    "createdAt": "2026-07-07T09:30:00.000Z"
+  },
+  {
+    "id": "audit-access-denied",
+    "actor": "Dispatcher demo",
+    "action": "Denied access-control settings page",
+    "serviceArea": "access",
+    "createdAt": "2026-07-07T22:40:00.000Z"
+  }
+]

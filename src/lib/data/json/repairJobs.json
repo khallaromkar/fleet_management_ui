@@ -1,0 +1,20 @@
+[
+  {
+    "id": "repair-dzire-gearbox",
+    "vehicleId": "veh-dzire-2290",
+    "workshopName": "Prime Auto Works",
+    "status": "in-workshop",
+    "openedAt": "2026-07-05T10:45:00.000Z",
+    "cost": 42800,
+    "issueSummary": "Gearbox shudder with repeated misfire diagnostics."
+  },
+  {
+    "id": "repair-ertiga-sensor",
+    "vehicleId": "veh-ertiga-7781",
+    "workshopName": "Westline Motors",
+    "status": "assigned",
+    "openedAt": "2026-07-07T09:15:00.000Z",
+    "cost": 7800,
+    "issueSummary": "Catalyst efficiency warning requires inspection."
+  }
+]

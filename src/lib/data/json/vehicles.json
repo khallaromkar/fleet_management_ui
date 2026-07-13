@@ -1,0 +1,119 @@
+[
+  {
+    "id": "veh-bolero-4550",
+    "registrationNumber": "MH 12 RT 4550",
+    "model": "Mahindra Bolero Neo",
+    "type": "suv",
+    "assignedDriverId": "drv-arjun",
+    "status": "occupied",
+    "city": "Pune",
+    "destination": "Mumbai Airport",
+    "healthState": "healthy",
+    "odometerKm": 68240
+  },
+  {
+    "id": "veh-ertiga-7781",
+    "registrationNumber": "MH 12 PQ 7781",
+    "model": "Maruti Ertiga",
+    "type": "van",
+    "assignedDriverId": "drv-neha",
+    "status": "deployed",
+    "city": "Mumbai",
+    "destination": "Nashik",
+    "healthState": "attention",
+    "odometerKm": 90340
+  },
+  {
+    "id": "veh-dzire-2290",
+    "registrationNumber": "MH 14 DZ 2290",
+    "model": "Maruti Dzire",
+    "type": "sedan",
+    "assignedDriverId": "drv-ravi",
+    "status": "workshop",
+    "city": "Pune",
+    "destination": "Prime Auto Works",
+    "healthState": "critical",
+    "odometerKm": 128930
+  },
+  {
+    "id": "veh-innova-9021",
+    "registrationNumber": "MH 01 IN 9021",
+    "model": "Toyota Innova Crysta",
+    "type": "suv",
+    "assignedDriverId": "drv-kavita",
+    "status": "idle",
+    "city": "Mumbai",
+    "healthState": "healthy",
+    "odometerKm": 44220
+  },
+  {
+    "id": "veh-swift-6610",
+    "registrationNumber": "MH 12 SW 6610",
+    "model": "Maruti Swift",
+    "type": "hatchback",
+    "status": "free",
+    "city": "Pune",
+    "healthState": "healthy",
+    "odometerKm": 37120
+  },
+  {
+    "id": "veh-tempo-7205",
+    "registrationNumber": "PB 11 TP 7205",
+    "model": "Tata Winger Staff Shuttle",
+    "type": "van",
+    "assignedDriverId": "drv-gurleen",
+    "status": "deployed",
+    "city": "Patiala",
+    "destination": "Ludhiana",
+    "healthState": "healthy",
+    "odometerKm": 58410
+  },
+  {
+    "id": "veh-traveller-3140",
+    "registrationNumber": "PB 34 TR 3140",
+    "model": "Force Traveller 26",
+    "type": "van",
+    "assignedDriverId": "drv-harpreet",
+    "status": "occupied",
+    "city": "Nabha",
+    "destination": "Patiala Bus Stand",
+    "healthState": "healthy",
+    "odometerKm": 76450
+  },
+  {
+    "id": "veh-camry-3310",
+    "registrationNumber": "DL 05 CA 3310",
+    "model": "Toyota Innova Hycross",
+    "type": "suv",
+    "assignedDriverId": "drv-john",
+    "status": "deployed",
+    "city": "Delhi",
+    "destination": "IGI Airport T3",
+    "healthState": "healthy",
+    "odometerKm": 54120
+  },
+  {
+    "id": "veh-passat-8820",
+    "registrationNumber": "KA 05 MN 8820",
+    "model": "Tata Nexon EV",
+    "type": "suv",
+    "assignedDriverId": "drv-anna",
+    "status": "occupied",
+    "city": "Bengaluru",
+    "destination": "Electronic City",
+    "healthState": "attention",
+    "odometerKm": 38640
+  },
+  {
+    "id": "veh-transit-5560",
+    "registrationNumber": "TS 09 EF 5560",
+    "model": "Force Traveller Staff Van",
+    "type": "van",
+    "assignedDriverId": "drv-emma",
+    "status": "deployed",
+    "city": "Hyderabad",
+    "destination": "RGIA Terminal",
+    "healthState": "healthy",
+    "odometerKm": 61340
+  }
+]

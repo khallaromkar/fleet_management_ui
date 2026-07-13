@@ -1,0 +1,30 @@
+[
+  {
+    "workshopName": "Prime Auto Works",
+    "averageRepairHours": 31,
+    "averageCost": 23500,
+    "repeatRepairRate": 0.12,
+    "onTimeDeliveryRate": 0.86
+  },
+  {
+    "workshopName": "Westline Motors",
+    "averageRepairHours": 22,
+    "averageCost": 16800,
+    "repeatRepairRate": 0.08,
+    "onTimeDeliveryRate": 0.91
+  },
+  {
+    "workshopName": "Toyota Authorized Service Delhi",
+    "averageRepairHours": 18,
+    "averageCost": 19200,
+    "repeatRepairRate": 0.05,
+    "onTimeDeliveryRate": 0.94
+  },
+  {
+    "workshopName": "Tata Motors Bengaluru EV Centre",
+    "averageRepairHours": 24,
+    "averageCost": 21400,
+    "repeatRepairRate": 0.07,
+    "onTimeDeliveryRate": 0.89
+  }
+]

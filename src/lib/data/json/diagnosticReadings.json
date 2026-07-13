@@ -1,0 +1,65 @@
+[
+  {
+    "vehicleId": "veh-bolero-4550",
+    "speedKph": 54,
+    "rpm": 2100,
+    "engineTempCelsius": 88,
+    "batteryVoltage": 12.7,
+    "diagnosticCodes": [],
+    "updatedAt": "2026-07-09T06:35:00.000Z"
+  },
+  {
+    "vehicleId": "veh-ertiga-7781",
+    "speedKph": 72,
+    "rpm": 2600,
+    "engineTempCelsius": 96,
+    "batteryVoltage": 12.2,
+    "diagnosticCodes": ["P0420"],
+    "updatedAt": "2026-07-09T06:42:00.000Z"
+  },
+  {
+    "vehicleId": "veh-dzire-2290",
+    "speedKph": 0,
+    "rpm": 0,
+    "engineTempCelsius": 62,
+    "batteryVoltage": 11.6,
+    "diagnosticCodes": ["P0300", "P0700"],
+    "updatedAt": "2026-07-09T05:58:00.000Z"
+  },
+  {
+    "vehicleId": "veh-traveller-3140",
+    "speedKph": 62,
+    "rpm": 2300,
+    "engineTempCelsius": 87,
+    "batteryVoltage": 12.8,
+    "diagnosticCodes": [],
+    "updatedAt": "2026-07-09T06:50:00.000Z"
+  },
+  {
+    "vehicleId": "veh-camry-3310",
+    "speedKph": 72,
+    "rpm": 1850,
+    "engineTempCelsius": 84,
+    "batteryVoltage": 13.4,
+    "diagnosticCodes": [],
+    "updatedAt": "2026-07-09T07:10:00.000Z"
+  },
+  {
+    "vehicleId": "veh-passat-8820",
+    "speedKph": 48,
+    "rpm": 1600,
+    "engineTempCelsius": 78,
+    "batteryVoltage": 12.1,
+    "diagnosticCodes": ["P0AA6"],
+    "updatedAt": "2026-07-09T07:05:00.000Z"
+  },
+  {
+    "vehicleId": "veh-transit-5560",
+    "speedKph": 62,
+    "rpm": 2100,
+    "engineTempCelsius": 86,
+    "batteryVoltage": 12.8,
+    "diagnosticCodes": [],
+    "updatedAt": "2026-07-09T06:55:00.000Z"
+  }
+]

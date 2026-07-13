@@ -1,0 +1,29 @@
+[
+  {
+    "id": "report-bolero-noise",
+    "driverId": "drv-arjun",
+    "vehicleId": "veh-bolero-4550",
+    "description": "Light rattling near rear suspension on uneven service road.",
+    "photoNames": ["rear-suspension-note.jpg"],
+    "status": "open",
+    "createdAt": "2026-07-07T11:45:00.000Z"
+  },
+  {
+    "id": "report-ertiga-warning",
+    "driverId": "drv-neha",
+    "vehicleId": "veh-ertiga-7781",
+    "description": "Amber engine warning stayed active after refuel stop.",
+    "photoNames": ["ertiga-warning-light.jpg", "dashboard-code.jpg"],
+    "status": "reviewing",
+    "createdAt": "2026-07-08T04:25:00.000Z"
+  },
+  {
+    "id": "report-passat-warning",
+    "driverId": "drv-anna",
+    "vehicleId": "veh-passat-8820",
+    "description": "Battery management warning P0AA6 appeared during city driving. Range dropped unexpectedly by 40 km. Charging port latch also feels loose.",
+    "photoNames": ["nexon-bms-warning.jpg", "charging-port-latch.jpg"],
+    "status": "open",
+    "createdAt": "2026-07-09T05:40:00.000Z"
+  }
+]

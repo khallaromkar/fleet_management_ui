@@ -1,0 +1,37 @@
+[
+  {
+    "id": "alert-insurance-ertiga",
+    "type": "insurance",
+    "severity": "warning",
+    "title": "Insurance expiring for MH 12 PQ 7781",
+    "description": "Policy renewal is due within seven days and should be prioritized before long-distance assignment.",
+    "relatedEntityId": "veh-ertiga-7781",
+    "createdAt": "2026-07-08T05:00:00.000Z"
+  },
+  {
+    "id": "alert-nexon-battery",
+    "type": "repair-frequency",
+    "severity": "warning",
+    "title": "BMS warning on KA 05 MN 8820",
+    "description": "Battery management fault P0AA6 reported by driver. Vehicle should be inspected at Tata EV Centre before next long-distance run.",
+    "relatedEntityId": "veh-passat-8820",
+    "createdAt": "2026-07-09T05:45:00.000Z"
+  },
+  {
+    "id": "alert-dzire-critical",
+    "type": "repair-frequency",
+    "severity": "critical",
+    "title": "Critical diagnostic on workshop-bound Dzire",
+    "description": "Repeated P0300 and P0700 codes indicate the workshop job needs owner review.",
+    "relatedEntityId": "veh-dzire-2290",
+    "createdAt": "2026-07-08T05:20:00.000Z"
+  },
+  {
+    "id": "alert-access-blocked",
+    "type": "access",
+    "severity": "warning",
+    "title": "Unusual access attempt blocked",
+    "description": "A dispatcher role attempted to open access-control settings after business hours.",
+    "createdAt": "2026-07-07T22:40:00.000Z"
+  }
+]

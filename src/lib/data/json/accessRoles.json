@@ -1,0 +1,17 @@
+[
+  {
+    "id": "role-owner",
+    "role": "owner",
+    "permissions": ["fleet:read", "drivers:write", "finance:read", "access:admin"]
+  },
+  {
+    "id": "role-driver",
+    "role": "driver",
+    "permissions": ["own-trips:write", "own-expenses:write", "assigned-vehicle:read", "assistant:use"]
+  },
+  {
+    "id": "role-dispatcher",
+    "role": "dispatcher",
+    "permissions": ["trips:write", "fleet:read", "workshop:read"]
+  }
+]

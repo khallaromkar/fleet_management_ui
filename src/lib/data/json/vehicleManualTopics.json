@@ -1,0 +1,42 @@
+[
+  {
+    "id": "manual-bolero-tyre",
+    "vehicleId": "veh-bolero-4550",
+    "title": "Tyre pressure checklist",
+    "category": "safety",
+    "body": "Check tyres when cold, keep front tyres at 32 PSI, and record any sidewall damage before long highway routes.",
+    "faq": ["What PSI should I use?", "When should I report a puncture?"]
+  },
+  {
+    "id": "manual-ertiga-warning",
+    "vehicleId": "veh-ertiga-7781",
+    "title": "Amber warning light guide",
+    "category": "diagnostic",
+    "body": "If the amber engine light stays on for more than ten minutes, reduce speed and report the code from the diagnostic panel.",
+    "faq": ["Can I continue driving?", "Which code should I share?"]
+  },
+  {
+    "id": "manual-camry-battery",
+    "vehicleId": "veh-camry-3310",
+    "title": "Hybrid battery and EV mode guide",
+    "category": "diagnostic",
+    "body": "Check the hybrid battery indicator before long Delhi expressway runs. EV mode activates below 60 km/h in city traffic. If the battery warning light stays on, reduce speed and call operations.",
+    "faq": ["When does EV mode turn on?", "What does the battery warning mean?"]
+  },
+  {
+    "id": "manual-passat-tyre",
+    "vehicleId": "veh-passat-8820",
+    "title": "Tyre pressure guide — Nexon EV",
+    "category": "safety",
+    "body": "Recommended cold tyre pressure is 33 PSI front and 35 PSI rear for Nexon EV. Check before Bengaluru–Mysuru highway runs and report any TPMS warning immediately.",
+    "faq": ["How do I reset the TPMS?", "Can I drive on the highway with the warning on?"]
+  },
+  {
+    "id": "manual-transit-cargo",
+    "vehicleId": "veh-transit-5560",
+    "title": "Staff van seating and load safety",
+    "category": "safety",
+    "body": "Maximum occupancy for the Force Traveller Staff Van is 17 passengers. Ensure all seatbelts are fastened before departure from Hyderabad depots and keep the aisle clear.",
+    "faq": ["What is the maximum passenger count?", "Where is the emergency exit?"]
+  }
+]

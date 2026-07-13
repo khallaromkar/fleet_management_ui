@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ins-bolero",
+    "vehicleId": "veh-bolero-4550",
+    "provider": "Bharat Fleet Cover",
+    "policyNumber": "BFC-MH12-4550",
+    "expiresAt": "2026-11-30",
+    "claimStatus": "none"
+  },
+  {
+    "id": "ins-ertiga",
+    "vehicleId": "veh-ertiga-7781",
+    "provider": "Metro Commercial Assurance",
+    "policyNumber": "MCA-MH12-7781",
+    "expiresAt": "2026-07-15",
+    "claimStatus": "filed"
+  },
+  {
+    "id": "ins-hycross",
+    "vehicleId": "veh-camry-3310",
+    "provider": "National Insurance Company",
+    "policyNumber": "NIC-DL05-3310",
+    "expiresAt": "2027-03-31",
+    "claimStatus": "none"
+  },
+  {
+    "id": "ins-nexon",
+    "vehicleId": "veh-passat-8820",
+    "provider": "Bajaj Allianz General Insurance",
+    "policyNumber": "BAJ-KA05-8820",
+    "expiresAt": "2026-11-08",
+    "claimStatus": "none"
+  },
+  {
+    "id": "ins-traveller-hyd",
+    "vehicleId": "veh-transit-5560",
+    "provider": "Oriental Insurance Company",
+    "policyNumber": "OIC-TS09-5560",
+    "expiresAt": "2026-08-20",
+    "claimStatus": "none"
+  }
+]

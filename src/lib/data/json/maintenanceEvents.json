@@ -1,0 +1,47 @@
+[
+  {
+    "id": "maint-bolero-service",
+    "vehicleId": "veh-bolero-4550",
+    "type": "service",
+    "dueDate": "2026-07-22",
+    "status": "upcoming",
+    "workshopName": "Prime Auto Works",
+    "costEstimate": 14500
+  },
+  {
+    "id": "maint-ertiga-insurance",
+    "vehicleId": "veh-ertiga-7781",
+    "type": "insurance",
+    "dueDate": "2026-07-15",
+    "status": "upcoming",
+    "workshopName": "Policy desk",
+    "costEstimate": 32800
+  },
+  {
+    "id": "maint-dzire-brake",
+    "vehicleId": "veh-dzire-2290",
+    "type": "brake",
+    "dueDate": "2026-07-04",
+    "status": "overdue",
+    "workshopName": "Prime Auto Works",
+    "costEstimate": 11200
+  },
+  {
+    "id": "maint-hycross-service",
+    "vehicleId": "veh-camry-3310",
+    "type": "service",
+    "dueDate": "2026-08-10",
+    "status": "upcoming",
+    "workshopName": "Toyota Authorized Service Delhi",
+    "costEstimate": 18500
+  },
+  {
+    "id": "maint-nexon-battery",
+    "vehicleId": "veh-passat-8820",
+    "type": "service",
+    "dueDate": "2026-07-18",
+    "status": "upcoming",
+    "workshopName": "Tata Motors Bengaluru EV Centre",
+    "costEstimate": 24000
+  }
+]

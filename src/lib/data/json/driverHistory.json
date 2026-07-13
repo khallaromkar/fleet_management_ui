@@ -1,0 +1,56 @@
+[
+  {
+    "id": "hist-arjun-trip",
+    "driverId": "drv-arjun",
+    "type": "trip",
+    "date": "2026-07-07",
+    "title": "Completed airport transfer block",
+    "description": "Finished four scheduled airport trips with no route deviations.",
+    "severity": "info"
+  },
+  {
+    "id": "hist-neha-reward",
+    "driverId": "drv-neha",
+    "type": "reward",
+    "date": "2026-07-05",
+    "title": "Top revenue driver",
+    "description": "Highest completed revenue among active Mumbai drivers this week.",
+    "severity": "info"
+  },
+  {
+    "id": "hist-ravi-incident",
+    "driverId": "drv-ravi",
+    "type": "incident",
+    "date": "2026-07-03",
+    "title": "Minor bumper scrape reported",
+    "description": "Low-speed incident logged for review with workshop team.",
+    "severity": "warning"
+  },
+  {
+    "id": "hist-john-trip",
+    "driverId": "drv-john",
+    "type": "trip",
+    "date": "2026-07-08",
+    "title": "Back-to-back IGI airport runs",
+    "description": "Completed three consecutive airport transfers from Connaught Place with zero delays.",
+    "severity": "info"
+  },
+  {
+    "id": "hist-anna-reward",
+    "driverId": "drv-anna",
+    "type": "reward",
+    "date": "2026-07-06",
+    "title": "Top rated driver — Bengaluru region",
+    "description": "Highest passenger satisfaction score across the Bengaluru corridor this month.",
+    "severity": "info"
+  },
+  {
+    "id": "hist-emma-trip",
+    "driverId": "drv-emma",
+    "type": "trip",
+    "date": "2026-07-08",
+    "title": "RGIA transfer complete",
+    "description": "Early morning Rajiv Gandhi airport run finished on schedule with no route issues.",
+    "severity": "info"
+  }
+]

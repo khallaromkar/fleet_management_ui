@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, CarFront, Sparkles } from "lucide-react";
-import { DriverAssistantChat } from "@/components/assistant/DriverAssistantChat";
+import { DriverAssistantWrapper } from "@/components/driver/DriverAssistantWrapper";
 import { getDemoState } from "@/lib/data/repository";
-
-const ACTIVE_DRIVER_ID = "drv-arjun";
 
 export default function DriverAssistantPage() {
   const initialState = getDemoState();
@@ -50,7 +48,7 @@ export default function DriverAssistantPage() {
 
       {/* ── Chat fills remaining height ── */}
       <div className="min-h-0 flex-1">
-        <DriverAssistantChat initialState={initialState} activeDriverId={ACTIVE_DRIVER_ID} />
+        <DriverAssistantWrapper initialState={initialState} />
       </div>
 
     </div>

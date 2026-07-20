@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { CarFront, ShieldCheck } from "lucide-react";
 import { useDriverSession } from "@/lib/driver-session";
 import { getDemoState, subscribeToDemoState } from "@/lib/data/repository";
@@ -10,51 +10,16 @@ import {
   getAssignedDriverVehicleProfile,
 } from "@/components/vehicles/VehicleProfilePanels";
 import { JarvisOverlay } from "@/components/driver/JarvisOverlay";
+import { useJarvisContext } from "@/lib/hooks/useJarvisContext";
 
 export function DriverVehicleWrapper() {
   const { activeDriverId } = useDriverSession();
 
-  // Subscribe so profile re-renders when state changes (e.g. vehicle reassigned).
   const [state, setState] = useState(() => getDemoState());
   useEffect(() => subscribeToDemoState(setState), []);
 
-  // stateRef so the Jarvis getter always reads the latest state.
-  const stateRef = useRef(state);
-  useEffect(() => { stateRef.current = state; }, [state]);
-
-  const buildVehicleContext = useCallback(() => {
-    const s       = stateRef.current;
-    const driver  = s.drivers.find((d) => d.id === activeDriverId);
-    const vehicle = driver?.assignedVehicleId
-      ? s.vehicles.find((v) => v.id === driver.assignedVehicleId)
-      : undefined;
-    const diagnostic = vehicle
-      ? s.diagnosticReadings?.find((d) => d.vehicleId === vehicle.id)
-      : undefined;
-    const fuelEntries = vehicle
-      ? (s.fuelEntries ?? []).filter((f) => f.vehicleId === vehicle.id).slice(-5)
-      : [];
-    const maintenance = vehicle
-      ? (s.maintenanceEvents ?? []).filter((m) => m.vehicleId === vehicle.id)
-      : [];
-    const repairs = s.repairReports.filter((r) => r.driverId === activeDriverId);
-    return {
-      driver:  driver  ?? null,
-      vehicle: vehicle ?? null,
-      diagnostic: diagnostic ?? null,
-      fuelEntries,
-      maintenance,
-      repairs,
-      summary: {
-        healthState:   vehicle?.healthState ?? null,
-        status:        vehicle?.status ?? null,
-        odometerKm:    vehicle?.odometerKm ?? null,
-        openRepairs:   repairs.filter((r) => r.status === "open").length,
-        upcomingMaint: maintenance.filter((m) => m.status === "upcoming").length,
-        overdueMaint:  maintenance.filter((m) => m.status === "overdue").length,
-      },
-    };
-  }, [activeDriverId]);
+  // Universal context — answers any question from any page
+  const { buildContext } = useJarvisContext(activeDriverId, state);
 
   const profile = getAssignedDriverVehicleProfile(state, activeDriverId);
 
@@ -75,9 +40,9 @@ export function DriverVehicleWrapper() {
       {/* ── Jarvis floating assistant ── */}
       <JarvisOverlay
         activeDriverId={activeDriverId}
-        pageId="driver-vehicle"
-        getContextData={buildVehicleContext}
-        thinkingLabel="Searching your vehicle data…"
+        pageId="driver"
+        getContextData={buildContext}
+        thinkingLabel="Searching your data…"
       />
     </>
   );

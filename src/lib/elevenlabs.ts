@@ -1,34 +1,34 @@
-/**
- * elevenlabs.ts
- *
- * ElevenLabs TTS (Text-to-Speech) client for Jarvis.
- *
- * Only TTS is handled here. STT (mic → text) uses the browser's
- * built-in Web Speech API — it handles mic permissions natively,
- * works without a paid plan, and is what the existing assistant
- * page already uses successfully.
- *
- * TTS endpoint:
- *   POST https://api.elevenlabs.io/v1/text-to-speech/{voiceId}/stream
- *   Auth: xi-api-key header
- *   Returns: MP3 audio stream → played via Web Audio API
- *
- * Key: NEXT_PUBLIC_ELEVENLABS_API_KEY in .env / .env.local
- */
-
 // ---------------------------------------------------------------------------
-// Config
+// Config — read at call time so Vercel runtime values are always current
 // ---------------------------------------------------------------------------
 
-export const ELEVENLABS_API_KEY: string =
-  typeof process !== "undefined"
-    ? (process.env.NEXT_PUBLIC_ELEVENLABS_API_KEY ?? "")
-    : "";
+const FALLBACK_VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"; // George
 
-export const ELEVENLABS_VOICE_ID: string =
-  typeof process !== "undefined"
-    ? (process.env.NEXT_PUBLIC_ELEVENLABS_VOICE_ID ?? "JBFqnCBsd6RMkjVDRZzb")
-    : "JBFqnCBsd6RMkjVDRZzb";
+export function getElevenLabsApiKey(): string {
+  return (
+    typeof process !== "undefined"
+      ? (process.env.NEXT_PUBLIC_ELEVENLABS_API_KEY ?? "")
+      : ""
+  );
+}
+
+export function getElevenLabsVoiceId(): string {
+  const raw =
+    typeof process !== "undefined"
+      ? (process.env.NEXT_PUBLIC_ELEVENLABS_VOICE_ID ?? "")
+      : "";
+
+  // Guard: if the env var is empty, missing, or accidentally set to a URL,
+  // fall back to the default voice ID.
+  if (!raw || raw.startsWith("http") || raw.length < 5) {
+    return FALLBACK_VOICE_ID;
+  }
+  return raw;
+}
+
+// Keep these as module-level exports for backwards compat with existing imports
+export const ELEVENLABS_API_KEY: string = getElevenLabsApiKey();
+export const ELEVENLABS_VOICE_ID: string = getElevenLabsVoiceId();
 
 const TTS_BASE = "https://api.elevenlabs.io/v1/text-to-speech";
 
@@ -37,10 +37,12 @@ const TTS_BASE = "https://api.elevenlabs.io/v1/text-to-speech";
 // ---------------------------------------------------------------------------
 
 export function elevenLabsKeyReady(): boolean {
+  const key = getElevenLabsApiKey();
   return Boolean(
-    ELEVENLABS_API_KEY &&
-    !ELEVENLABS_API_KEY.startsWith("your_") &&
-    ELEVENLABS_API_KEY.length > 10,
+    key &&
+    !key.startsWith("your_") &&
+    !key.startsWith("http") &&
+    key.length > 10,
   );
 }
 
@@ -84,15 +86,21 @@ export function speakWithElevenLabs(
   let source: AudioBufferSourceNode | null = null;
   let ctx: AudioContext | null = null;
 
+  // Read fresh at call time — Vercel injects NEXT_PUBLIC_ vars at build time
+  // so module-level constants and runtime reads are the same, but this also
+  // protects against any edge case where the module was loaded before hydration.
+  const apiKey  = getElevenLabsApiKey();
+  const voiceId = getElevenLabsVoiceId();
+
   void (async () => {
     try {
       const res = await fetch(
-        `${TTS_BASE}/${ELEVENLABS_VOICE_ID}/stream?output_format=mp3_44100_128`,
+        `${TTS_BASE}/${voiceId}/stream?output_format=mp3_44100_128`,
         {
           method:  "POST",
           headers: {
             "Content-Type": "application/json",
-            "xi-api-key":   ELEVENLABS_API_KEY,
+            "xi-api-key":   apiKey,
           },
           body: JSON.stringify({
             text,

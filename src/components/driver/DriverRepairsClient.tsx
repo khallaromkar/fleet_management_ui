@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, Camera, CarFront, Clock3, Plus, ShieldCheck, Wrench } from "lucide-react";
 import { PageSection } from "@/components/layout/PageSection";
@@ -20,6 +20,7 @@ import { createRepairReport, getRepositoryRecoveryReason, subscribeToDemoState }
 import type { Driver, LetzRydDemoState, RepairReport, Vehicle } from "@/lib/data/types";
 import { formatDateTime, titleCase } from "@/lib/format";
 import { JarvisOverlay } from "@/components/driver/JarvisOverlay";
+import { useJarvisContext } from "@/lib/hooks/useJarvisContext";
 
 interface DriverRepairsClientProps {
   initialState: LetzRydDemoState;
@@ -95,29 +96,8 @@ export function DriverRepairsClient({ initialState, activeDriverId }: DriverRepa
     return unsubscribe;
   }, []);
 
-  const stateRef = useRef(initialState);
-  useEffect(() => { stateRef.current = state; }, [state]);
-
-  const buildRepairsContext = useCallback(() => {
-    const s       = stateRef.current;
-    const driver  = s.drivers.find((d) => d.id === activeDriverId);
-    const vehicle = driver?.assignedVehicleId
-      ? s.vehicles.find((v) => v.id === driver.assignedVehicleId)
-      : undefined;
-    const repairs = s.repairReports.filter((r) => r.driverId === activeDriverId);
-    return {
-      driver:  driver  ?? null,
-      vehicle: vehicle ?? null,
-      repairs,
-      summary: {
-        total:     repairs.length,
-        open:      repairs.filter((r) => r.status === "open").length,
-        reviewing: repairs.filter((r) => r.status === "reviewing").length,
-        closed:    repairs.filter((r) => r.status === "closed").length,
-        photoCount: repairs.reduce((s, r) => s + r.photoNames.length, 0),
-      },
-    };
-  }, [activeDriverId]);
+  // Universal context — answers any question from any page
+  const { buildContext: buildRepairsContext } = useJarvisContext(activeDriverId, initialState);
 
   const activeDriver = useMemo(() => getDriver(state, activeDriverId), [activeDriverId, state]);
   const assignedVehicle = useMemo(() => getAssignedVehicle(state, activeDriver), [activeDriver, state]);
@@ -236,9 +216,9 @@ export function DriverRepairsClient({ initialState, activeDriverId }: DriverRepa
       {/* ── Jarvis floating assistant ── */}
       <JarvisOverlay
         activeDriverId={activeDriverId}
-        pageId="driver-repairs"
+        pageId="driver"
         getContextData={buildRepairsContext}
-        thinkingLabel="Searching your repair reports…"
+        thinkingLabel="Searching your data…"
       />
     </div>
   );

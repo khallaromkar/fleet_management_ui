@@ -21,6 +21,7 @@ import type { Driver, LetzRydDemoState, Trip, Vehicle } from "@/lib/data/types";
 import { formatCurrency, formatDateTime, formatDuration, formatKilometers, formatPercent, titleCase } from "@/lib/format";
 import { AssistantProvider } from "@/lib/context/AssistantContext";
 import { JarvisOverlay } from "@/components/driver/JarvisOverlay";
+import { useJarvisContext } from "@/lib/hooks/useJarvisContext";
 
 interface DriverTripsClientProps {
   initialState: LetzRydDemoState;
@@ -99,55 +100,8 @@ function DriverTripsClientInner({ initialState, activeDriverId }: DriverTripsCli
     return unsubscribe;
   }, []);
 
-  // Keep a ref to state so the getter always reads the latest value
-  // without needing to re-register on every state change.
-  const stateRef = useRef(initialState);
-  useEffect(() => { stateRef.current = state; }, [state]);
-
-  // ── Build driver context snapshot — called by Jarvis just before each request ──
-  // Uses stateRef so it always reflects the latest state without re-registering.
-  const buildDriverContext = useCallback(() => {
-    const s       = stateRef.current;
-    const driver  = s.drivers.find((d) => d.id === activeDriverId);
-    const vehicle = driver?.assignedVehicleId
-      ? s.vehicles.find((v) => v.id === driver.assignedVehicleId)
-      : undefined;
-    const trips    = s.trips.filter((t) => t.driverId === activeDriverId);
-    const expenses = s.driverExpenses.filter((e) => e.driverId === activeDriverId);
-    const repairs  = s.repairReports.filter((r) => r.driverId === activeDriverId);
-    const history  = s.driverHistory?.filter((h) => h.driverId === activeDriverId) ?? [];
-
-    return {
-      driver:  driver  ?? null,
-      vehicle: vehicle ?? null,
-      trips: trips.map((t) => ({
-        id:               t.id,
-        startLocation:    t.startLocation,
-        endLocation:      t.endLocation,
-        status:           t.status,
-        distanceKm:       t.distanceKm,
-        deadKilometers:   t.deadKilometers,
-        totalTimeMinutes: t.totalTimeMinutes,
-        revenue:          t.revenue,
-        ownerVisible:     t.ownerVisible,
-        createdAt:        t.createdAt,
-      })),
-      expenses,
-      repairs,
-      history,
-      summary: {
-        totalTrips:      trips.length,
-        completedTrips:  trips.filter((t) => t.status === "completed").length,
-        inProgressTrips: trips.filter((t) => t.status === "in-progress").length,
-        plannedTrips:    trips.filter((t) => t.status === "planned").length,
-        totalDistanceKm: trips.reduce((sum, t) => sum + t.distanceKm, 0),
-        totalDeadKm:     trips.reduce((sum, t) => sum + t.deadKilometers, 0),
-        totalRevenue:    trips.reduce((sum, t) => sum + t.revenue, 0),
-        totalExpenses:   expenses.reduce((sum, e) => sum + e.amount, 0),
-        openRepairs:     repairs.filter((r) => r.status === "open").length,
-      },
-    };
-  }, [activeDriverId]);
+  // Universal context — answers any question from any page
+  const { buildContext: buildDriverContext } = useJarvisContext(activeDriverId, initialState);
 
   const activeDriver = useMemo(() => getDriver(state, activeDriverId), [activeDriverId, state]);
   const assignedVehicle = useMemo(() => getAssignedVehicle(state, activeDriver), [activeDriver, state]);
@@ -276,9 +230,9 @@ function DriverTripsClientInner({ initialState, activeDriverId }: DriverTripsCli
       {/* ── Jarvis floating assistant — fixed position, renders outside page flow ── */}
       <JarvisOverlay
         activeDriverId={activeDriverId}
-        pageId="driver-trips"
+        pageId="driver"
         getContextData={buildDriverContext}
-        thinkingLabel="Searching your trips data…"
+        thinkingLabel="Searching your data…"
       />
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   CarFront,
   MessageCircleQuestion,
@@ -27,6 +27,7 @@ import type { LetzRydDemoState } from "@/lib/data/types";
 import { useDriverSession } from "@/lib/driver-session";
 import { driverServiceCards } from "@/lib/navigation";
 import { JarvisOverlay } from "@/components/driver/JarvisOverlay";
+import { useJarvisContext } from "@/lib/hooks/useJarvisContext";
 import { DriverSwitcher } from "./DriverSwitcher";
 
 interface DriverHomeContentProps {
@@ -41,33 +42,8 @@ export function DriverHomeContent({ initialState }: DriverHomeContentProps) {
     return subscribeToDemoState(setState);
   }, []);
 
-  // stateRef so the Jarvis getter always reads live data without re-registering
-  const stateRef = useRef(initialState);
-  useEffect(() => { stateRef.current = state; }, [state]);
-
-  const buildHomeContext = useCallback(() => {
-    const s       = stateRef.current;
-    const driver  = s.drivers.find((d) => d.id === activeDriverId);
-    const vehicle = driver?.assignedVehicleId
-      ? s.vehicles.find((v) => v.id === driver.assignedVehicleId)
-      : undefined;
-    const trips    = s.trips.filter((t) => t.driverId === activeDriverId);
-    const expenses = s.driverExpenses.filter((e) => e.driverId === activeDriverId);
-    const repairs  = s.repairReports.filter((r) => r.driverId === activeDriverId);
-    const todayStr = new Date().toISOString().slice(0, 10);
-    return {
-      driver:  driver  ?? null,
-      vehicle: vehicle ?? null,
-      summary: {
-        tripsTotal:      trips.length,
-        tripsToday:      trips.filter((t) => t.createdAt.startsWith(todayStr)).length,
-        pendingExpenses: expenses.filter((e) => e.approvalStatus === "pending").length,
-        totalExpenseAmt: expenses.reduce((s, e) => s + e.amount, 0),
-        openRepairs:     repairs.filter((r) => r.status !== "closed").length,
-        attendance:      driver?.attendance ?? null,
-      },
-    };
-  }, [activeDriverId]);
+  // Universal context — answers any question from any page
+  const { buildContext: buildHomeContext } = useJarvisContext(activeDriverId, initialState);
 
   // --- Derived data scoped to the active driver ---
   const driver = useMemo(
@@ -341,9 +317,9 @@ export function DriverHomeContent({ initialState }: DriverHomeContentProps) {
       {/* ── Jarvis floating assistant ── */}
       <JarvisOverlay
         activeDriverId={activeDriverId}
-        pageId="driver-home"
+        pageId="driver"
         getContextData={buildHomeContext}
-        thinkingLabel="Searching your dashboard data…"
+        thinkingLabel="Searching your data…"
       />
     </>
   );

@@ -1,19 +1,6 @@
 "use client";
 
-/**
- * JarvisOverlay.tsx
- *
- * Floating Jarvis AI assistant for all driver pages.
- *
- * STT  — Web Speech API (browser-native, handles mic permission, free)
- *         Wake word detection runs as a one-shot session.
- *         After wake word → query capture session starts.
- *
- * TTS  — ElevenLabs eleven_turbo_v2_5 (high-quality voice)
- *         Falls back to window.speechSynthesis if key not set.
- *
- * Backend — POST /api/chat/data/stream on localhost:7860 (SSE)
- */
+
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Bot, Mic, MicOff, Send, Sparkles, X } from "lucide-react";
@@ -24,9 +11,10 @@ import { elevenLabsKeyReady, speakWithElevenLabs } from "@/lib/elevenlabs";
 // Constants
 // ---------------------------------------------------------------------------
 
-const WAKE_WORDS     = ["hey jarvis", "hi jarvis", "hello jarvis"] as const;
-const SILENCE_GAP_MS = 1500;
-const LANG           = "en-IN";
+const WAKE_WORDS              = ["hey jarvis", "hi jarvis", "hello jarvis"] as const;
+const SILENCE_GAP_MS          = 1200;  // ms of silence after a final segment before firing
+const SILENCE_GRACE_PERIOD_MS = 300;   // short debounce guard on the silence timer path
+const LANG                    = "en-IN";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -234,9 +222,12 @@ export function JarvisOverlay({
   const recRef         = useRef<SpeechRecognitionLike | null>(null);
   const streamAbortRef = useRef<AbortController | null>(null);
   const cancelTTSRef   = useRef<(() => void) | null>(null);
-  const accumulatedRef = useRef("");
-  const silenceRef     = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const bottomRef      = useRef<HTMLDivElement | null>(null);
+  const accumulatedRef    = useRef("");
+  const silenceRef        = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Grace-period debounce: fires SILENCE_GRACE_PERIOD_MS after VAD/onend signals
+  // end-of-speech. Cancelled if new speech arrives before it fires.
+  const silenceGraceRef   = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const bottomRef         = useRef<HTMLDivElement | null>(null);
   const inputRef       = useRef<HTMLTextAreaElement | null>(null);
   // Ref so the onDone closure always reads the latest pipeline without re-creating submitQuery
   const activePipelineRef = useRef<JarvisPipeline | undefined>(undefined);
@@ -257,7 +248,8 @@ export function JarvisOverlay({
   // ── Low-level rec helpers ─────────────────────────────────────────────────
 
   function clearTimers() {
-    if (silenceRef.current) { clearTimeout(silenceRef.current); silenceRef.current = null; }
+    if (silenceRef.current)      { clearTimeout(silenceRef.current);      silenceRef.current      = null; }
+    if (silenceGraceRef.current) { clearTimeout(silenceGraceRef.current); silenceGraceRef.current = null; }
   }
 
   function abortRec() {
@@ -273,6 +265,24 @@ export function JarvisOverlay({
   function stopTTS() {
     cancelTTSRef.current?.();
     cancelTTSRef.current = null;
+  }
+
+  /**
+   * Debounced submit: waits SILENCE_GRACE_PERIOD_MS before firing submitQuery.
+   * If called again before the timer fires (user resumed talking), the previous
+   * timer is cancelled and rescheduled — preventing a stale/duplicate request.
+   * Pass `cancel=true` to just cancel any pending send without scheduling a new one.
+   */
+  function scheduleSend(query: string, cancel = false) {
+    if (silenceGraceRef.current) {
+      clearTimeout(silenceGraceRef.current);
+      silenceGraceRef.current = null;
+    }
+    if (cancel || !query) return;
+    silenceGraceRef.current = setTimeout(() => {
+      silenceGraceRef.current = null;
+      void submitQuery(query);
+    }, SILENCE_GRACE_PERIOD_MS);
   }
 
   function goIdle() {
@@ -291,12 +301,76 @@ export function JarvisOverlay({
 
   // ── TTS — ElevenLabs or browser fallback ──────────────────────────────────
 
+  /**
+   * Runs a one-shot wake-word listener WHILE TTS is playing.
+   * If the user says "hey jarvis" (or any wake phrase), TTS is cut immediately
+   * and Jarvis goes straight to query-capture mode.
+   * Restarts itself automatically if the browser session times out before TTS ends.
+   */
+  function startInterruptListener() {
+    // Only run during the speaking state — bail out otherwise.
+    if (wakeStateRef.current !== "speaking") return;
+
+    const rec = buildRec();
+    if (!rec) return;
+
+    rec.onresult = (e) => {
+      if (wakeStateRef.current !== "speaking") {
+        try { rec.abort(); } catch { /* ignore */ }
+        return;
+      }
+      let full = "";
+      for (let i = 0; i < e.results.length; i++) {
+        full += e.results[i][0]?.transcript ?? "";
+      }
+      if (containsWakeWord(full)) {
+        // Wake word detected mid-TTS — stop speaking and start listening
+        rec.onresult = null; rec.onerror = null; rec.onend = null;
+        try { rec.abort(); } catch { /* ignore */ }
+        stopTTS();                          // cut the audio immediately
+        clearTimers();
+        accumulatedRef.current = "";
+        setLiveTranscript("");
+        setIsOpen(true);
+        wakeStateRef.current = "activated";
+        setWakeState("activated");
+        startQueryListener();
+      }
+    };
+
+    rec.onerror = (e) => {
+      if ((e.error ?? "") === "aborted") return;
+      if (wakeStateRef.current !== "speaking") return;
+      // Restart silently — keep listening for the interrupt while TTS plays
+      setTimeout(() => {
+        if (wakeStateRef.current === "speaking") startInterruptListener();
+      }, 400);
+    };
+
+    rec.onend = () => {
+      if (wakeStateRef.current !== "speaking") return;
+      // Browser session timed out — restart so we keep listening
+      setTimeout(() => {
+        if (wakeStateRef.current === "speaking") startInterruptListener();
+      }, 200);
+    };
+
+    try {
+      rec.start();
+    } catch {
+      // If mic can't start, just skip — TTS will finish naturally
+    }
+  }
+
   function speakAnswer(text: string) {
     wakeStateRef.current = "speaking";
     setWakeState("speaking");
+    // Start interrupt listener immediately — even while TTS is still
+    // downloading. This way "hey jarvis" works during the network delay too.
+    startInterruptListener();
     const cancel = speakWithElevenLabs(
       text,
-      () => { /* onStart — state already set */ },
+      () => { /* onStart — interrupt listener already running */ },
       () => goIdle(),
     );
     cancelTTSRef.current = cancel;
@@ -434,7 +508,9 @@ export function JarvisOverlay({
 
   function startQueryListener() {
     abortRec();
-    clearTimers();
+    // Do NOT call clearTimers() here — if a silence timer is already running
+    // from a previous session (browser restarted mid-pause), we want it to
+    // keep counting. Clearing it here is what caused 20-30s delays.
 
     const rec = buildRec();
     if (!rec) { goIdle(); return; }
@@ -463,12 +539,14 @@ export function JarvisOverlay({
 
       if (accumulatedRef.current.length > 0) {
         if (silenceRef.current) clearTimeout(silenceRef.current);
+        // Cancel any pending grace timer — user just spoke, so reset the clock
+        scheduleSend("", true);
         silenceRef.current = setTimeout(() => {
           const q = accumulatedRef.current.trim();
           rec.onresult = null; rec.onerror = null; rec.onend = null;
           try { rec.abort(); } catch { /* ignore */ }
           recRef.current = null;
-          if (q) void submitQuery(q);
+          if (q) scheduleSend(q);
           else goIdle();
         }, SILENCE_GAP_MS);
       }
@@ -477,20 +555,21 @@ export function JarvisOverlay({
     rec.onerror = (e) => {
       if (wakeStateRef.current !== "activated") return;
       if ((e.error ?? "") === "aborted") return;
-      clearTimers();
-      const q = accumulatedRef.current.trim();
-      if (q) void submitQuery(q);
-      else setTimeout(() => {
+      // Don't send — the browser errored out mid-speech. Restart the mic
+      // and let the existing silence timer decide when the user is truly done.
+      recRef.current = null;
+      setTimeout(() => {
         if (wakeStateRef.current === "activated") startQueryListener();
       }, 200);
     };
 
     rec.onend = () => {
       if (wakeStateRef.current !== "activated") return;
-      if (silenceRef.current) { clearTimeout(silenceRef.current); silenceRef.current = null; }
-      const q = accumulatedRef.current.trim();
-      if (q) void submitQuery(q);
-      else setTimeout(() => {
+      // Browser ended the session (brief pause / ~7s timeout) but the user may
+      // still be mid-sentence. Do NOT send here — restart the mic so we keep
+      // capturing. The silenceRef timeout is the only thing that actually sends.
+      recRef.current = null;
+      setTimeout(() => {
         if (wakeStateRef.current === "activated") startQueryListener();
       }, 200);
     };

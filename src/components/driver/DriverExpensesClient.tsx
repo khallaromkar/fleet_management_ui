@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, Clock3, Plus, ReceiptText, ShieldCheck, WalletCards } from "lucide-react";
 import { PageSection } from "@/components/layout/PageSection";
 import {
@@ -19,6 +19,7 @@ import { createDriverExpense, getRepositoryRecoveryReason, subscribeToDemoState 
 import type { ApprovalStatus, Driver, DriverExpense, LetzRydDemoState, Vehicle } from "@/lib/data/types";
 import { formatCurrency, formatDateTime, titleCase } from "@/lib/format";
 import { JarvisOverlay } from "@/components/driver/JarvisOverlay";
+import { useJarvisContext } from "@/lib/hooks/useJarvisContext";
 
 interface DriverExpensesClientProps {
   initialState: LetzRydDemoState;
@@ -71,36 +72,8 @@ export function DriverExpensesClient({ initialState, activeDriverId }: DriverExp
     return unsubscribe;
   }, []);
 
-  const stateRef = useRef(initialState);
-  useEffect(() => { stateRef.current = state; }, [state]);
-
-  const buildExpensesContext = useCallback(() => {
-    const s        = stateRef.current;
-    const driver   = s.drivers.find((d) => d.id === activeDriverId);
-    const vehicle  = driver?.assignedVehicleId
-      ? s.vehicles.find((v) => v.id === driver.assignedVehicleId)
-      : undefined;
-    const expenses = s.driverExpenses.filter((e) => e.driverId === activeDriverId);
-    const pending  = expenses.filter((e) => e.approvalStatus === "pending");
-    const approved = expenses.filter((e) => e.approvalStatus === "approved");
-    const rejected = expenses.filter((e) => e.approvalStatus === "rejected");
-    return {
-      driver:   driver  ?? null,
-      vehicle:  vehicle ?? null,
-      expenses,
-      summary: {
-        total:            expenses.length,
-        totalAmount:      expenses.reduce((s, e) => s + e.amount, 0),
-        pendingCount:     pending.length,
-        pendingAmount:    pending.reduce((s, e) => s + e.amount, 0),
-        approvedCount:    approved.length,
-        approvedAmount:   approved.reduce((s, e) => s + e.amount, 0),
-        rejectedCount:    rejected.length,
-        reimbursedCount:  expenses.filter((e) => e.reimbursed).length,
-        reimbursedAmount: expenses.filter((e) => e.reimbursed).reduce((s, e) => s + e.amount, 0),
-      },
-    };
-  }, [activeDriverId]);
+  // Universal context — answers any question from any page
+  const { buildContext: buildExpensesContext } = useJarvisContext(activeDriverId, initialState);
 
   const activeDriver = useMemo(() => getDriver(state, activeDriverId), [activeDriverId, state]);
   const assignedVehicle = useMemo(() => getAssignedVehicle(state, activeDriver), [activeDriver, state]);
@@ -213,9 +186,9 @@ export function DriverExpensesClient({ initialState, activeDriverId }: DriverExp
       {/* ── Jarvis floating assistant ── */}
       <JarvisOverlay
         activeDriverId={activeDriverId}
-        pageId="driver-expenses"
+        pageId="driver"
         getContextData={buildExpensesContext}
-        thinkingLabel="Searching your expenses data…"
+        thinkingLabel="Searching your data…"
       />
     </div>
   );

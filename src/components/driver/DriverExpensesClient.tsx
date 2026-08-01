@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, Clock3, Plus, ReceiptText, ShieldCheck, WalletCards } from "lucide-react";
 import { PageSection } from "@/components/layout/PageSection";
 import {

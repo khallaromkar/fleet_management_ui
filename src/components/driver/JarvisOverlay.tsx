@@ -12,7 +12,7 @@ import { elevenLabsKeyReady, speakWithElevenLabs } from "@/lib/elevenlabs";
 // ---------------------------------------------------------------------------
 
 const WAKE_WORDS              = ["hey jarvis", "hi jarvis", "hello jarvis"] as const;
-const SILENCE_GAP_MS          = 1200;  // ms of silence after a final segment before firing
+const SILENCE_GAP_MS          = 3000;  // ms of complete silence (no finals AND no interim) before sending
 const SILENCE_GRACE_PERIOD_MS = 300;   // short debounce guard on the silence timer path
 const LANG                    = "en-IN";
 
@@ -537,18 +537,25 @@ export function JarvisOverlay({
       setLiveTranscript(display);
       setQuestion(display);
 
-      if (accumulatedRef.current.length > 0) {
+      // Reset the silence timer on ANY speech activity — interim OR final.
+      // This prevents firing mid-sentence just because the browser emitted a
+      // final segment during a natural phrase break while the user is still talking.
+      if (accumulatedRef.current.length > 0 || interim.length > 0) {
         if (silenceRef.current) clearTimeout(silenceRef.current);
         // Cancel any pending grace timer — user just spoke, so reset the clock
         scheduleSend("", true);
-        silenceRef.current = setTimeout(() => {
-          const q = accumulatedRef.current.trim();
-          rec.onresult = null; rec.onerror = null; rec.onend = null;
-          try { rec.abort(); } catch { /* ignore */ }
-          recRef.current = null;
-          if (q) scheduleSend(q);
-          else goIdle();
-        }, SILENCE_GAP_MS);
+
+        // Only arm the send timer once we have real accumulated text to send
+        if (accumulatedRef.current.length > 0) {
+          silenceRef.current = setTimeout(() => {
+            const q = accumulatedRef.current.trim();
+            rec.onresult = null; rec.onerror = null; rec.onend = null;
+            try { rec.abort(); } catch { /* ignore */ }
+            recRef.current = null;
+            if (q) scheduleSend(q);
+            else goIdle();
+          }, SILENCE_GAP_MS);
+        }
       }
     };
 

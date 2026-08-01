@@ -1,8 +1,8 @@
 [
   {
-    "id": "veh-bolero-4550",
+    "id": "veh-nexon-1",
     "registrationNumber": "MH 12 RT 4550",
-    "model": "Mahindra Bolero Neo",
+    "model": "Tata Nexon 2025",
     "type": "suv",
     "assignedDriverId": "drv-arjun",
     "status": "occupied",
@@ -12,10 +12,10 @@
     "odometerKm": 68240
   },
   {
-    "id": "veh-ertiga-7781",
+    "id": "veh-nexon-2",
     "registrationNumber": "MH 12 PQ 7781",
-    "model": "Maruti Ertiga",
-    "type": "van",
+    "model": "Tata Nexon 2025",
+    "type": "suv",
     "assignedDriverId": "drv-neha",
     "status": "deployed",
     "city": "Mumbai",
@@ -24,10 +24,10 @@
     "odometerKm": 90340
   },
   {
-    "id": "veh-dzire-2290",
+    "id": "veh-nexon-3",
     "registrationNumber": "MH 14 DZ 2290",
-    "model": "Maruti Dzire",
-    "type": "sedan",
+    "model": "Tata Nexon 2025",
+    "type": "suv",
     "assignedDriverId": "drv-ravi",
     "status": "workshop",
     "city": "Pune",
@@ -36,9 +36,9 @@
     "odometerKm": 128930
   },
   {
-    "id": "veh-innova-9021",
+    "id": "veh-nexon-4",
     "registrationNumber": "MH 01 IN 9021",
-    "model": "Toyota Innova Crysta",
+    "model": "Tata Nexon 2025",
     "type": "suv",
     "assignedDriverId": "drv-kavita",
     "status": "idle",
@@ -47,20 +47,20 @@
     "odometerKm": 44220
   },
   {
-    "id": "veh-swift-6610",
+    "id": "veh-nexon-5",
     "registrationNumber": "MH 12 SW 6610",
-    "model": "Maruti Swift",
-    "type": "hatchback",
+    "model": "Tata Nexon 2025",
+    "type": "suv",
     "status": "free",
     "city": "Pune",
     "healthState": "healthy",
     "odometerKm": 37120
   },
   {
-    "id": "veh-tempo-7205",
+    "id": "veh-nexon-6",
     "registrationNumber": "PB 11 TP 7205",
-    "model": "Tata Winger Staff Shuttle",
-    "type": "van",
+    "model": "Tata Nexon 2025",
+    "type": "suv",
     "assignedDriverId": "drv-gurleen",
     "status": "deployed",
     "city": "Patiala",
@@ -69,10 +69,10 @@
     "odometerKm": 58410
   },
   {
-    "id": "veh-traveller-3140",
+    "id": "veh-nexon-7",
     "registrationNumber": "PB 34 TR 3140",
-    "model": "Force Traveller 26",
-    "type": "van",
+    "model": "Tata Nexon 2025",
+    "type": "suv",
     "assignedDriverId": "drv-harpreet",
     "status": "occupied",
     "city": "Nabha",
@@ -81,9 +81,9 @@
     "odometerKm": 76450
   },
   {
-    "id": "veh-camry-3310",
+    "id": "veh-nexon-8",
     "registrationNumber": "DL 05 CA 3310",
-    "model": "Toyota Innova Hycross",
+    "model": "Tata Nexon 2025",
     "type": "suv",
     "assignedDriverId": "drv-john",
     "status": "deployed",
@@ -93,9 +93,9 @@
     "odometerKm": 54120
   },
   {
-    "id": "veh-passat-8820",
+    "id": "veh-nexon-9",
     "registrationNumber": "KA 05 MN 8820",
-    "model": "Tata Nexon EV",
+    "model": "Tata Nexon 2025",
     "type": "suv",
     "assignedDriverId": "drv-anna",
     "status": "occupied",
@@ -105,10 +105,10 @@
     "odometerKm": 38640
   },
   {
-    "id": "veh-transit-5560",
+    "id": "veh-nexon-10",
     "registrationNumber": "TS 09 EF 5560",
-    "model": "Force Traveller Staff Van",
-    "type": "van",
+    "model": "Tata Nexon 2025",
+    "type": "suv",
     "assignedDriverId": "drv-emma",
     "status": "deployed",
     "city": "Hyderabad",

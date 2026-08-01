@@ -143,7 +143,10 @@ export function speakWithElevenLabs(
       source = ctx.createBufferSource();
       source.buffer = decoded;
       source.connect(ctx.destination);
-      source.onended = () => { void ctx?.close(); onEnd(); };
+      source.onended = () => {
+        if (ctx && ctx.state !== "closed") void ctx.close();
+        onEnd();
+      };
       onStart();
       source.start(0);
     } catch (err) {
@@ -155,6 +158,6 @@ export function speakWithElevenLabs(
   return () => {
     cancelled = true;
     try { source?.stop(); } catch { /* ignore */ }
-    void ctx?.close();
+    if (ctx && ctx.state !== "closed") void ctx.close();
   };
 }

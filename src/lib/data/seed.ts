@@ -21,7 +21,7 @@ import {
   workshopPerformance,
 } from "./json";
 
-export const DEMO_STORAGE_KEY = "letzryd.demo.v3";
+export const DEMO_STORAGE_KEY = "letzryd.demo.v5";
 
 const seededAt = "2026-07-09T07:00:00.000Z";
 
